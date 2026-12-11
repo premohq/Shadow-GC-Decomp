@@ -186,7 +186,7 @@ void GunBigfoot::fn_8028821C(void *data) {
     if (self != 0 && self->m_aiming) {
         Vec3f local;
         fn_800091EC(&local, &(const Vec3f &)fn_8040B67C(&(const Mtx34f &)fn_8040BEF8(&matrix),
-                                                        &(const Vec3f &)self->fn_802883DC()));
+                                                        &PC_REF_CAST(const Vec3f &, self->fn_802883DC())));
         Vec3f direction;
         fn_800091EC(&direction, &(const Vec3f &)fn_8040CEE8(&local));
         UnkVec2f_8000A9E8 angles = fn_8040F760(&direction);

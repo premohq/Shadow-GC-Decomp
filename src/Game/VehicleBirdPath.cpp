@@ -43,7 +43,10 @@ bool fn_80018030(PathCtrl *path);
 bool fn_800ABDCC(PathCtrl *path);
 
 /* The zero vector (see Game/GunLift.cpp). */
+#ifndef TARGET_PC
+/* (PC: declared in Game/MathTypes.h; a host compiler does not let the linkage differ.) */
 extern const Vec3f lbl_805E07A0;
+#endif
 
 /* Vectors turned about an axis (see Game/VehicleAirWingCamera.cpp). */
 Vec3f fn_8040D044(const Vec3f *vector, float angle); /* about z */

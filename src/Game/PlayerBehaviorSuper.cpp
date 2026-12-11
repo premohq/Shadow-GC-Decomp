@@ -207,7 +207,7 @@ void Super::fn_802EB0C4(float dt) {
     fn_8009728C(&m_player, 0);
     if (fn_8006CD78(m_player.get()->m_stateBits, 0x3C)) {
         m_turnRate = 15.0f;
-        fn_80093BA0(&m_player, &(Vec3f &)fn_80093FC0(&m_player), m_turnRate * dt);
+        fn_80093BA0(&m_player, &PC_REF_CAST(Vec3f &, fn_80093FC0(&m_player)), m_turnRate * dt);
     } else {
         float speedSq = fn_8040CF2C(&m_player.get()->field_0x18);
         if (speedSq <= 22500.0f) {

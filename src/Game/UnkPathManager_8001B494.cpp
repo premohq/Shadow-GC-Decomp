@@ -179,7 +179,12 @@ PtrListPos fn_8001BD24(PtrList *list, PtrListPos first, PtrListPos last);
  * units call by these C names). */
 namespace std {
 template <> inline __list_imp<void *>::size_type &__list_imp<void *>::sz() {
+#ifdef TARGET_PC
+    /* (PC: the count is u32, unsigned long; the host's size_type is unsigned int.) */
+    return reinterpret_cast<size_type &>(fn_8001BDE8(reinterpret_cast<PtrList *>(this)));
+#else
     return fn_8001BDE8(reinterpret_cast<PtrList *>(this));
+#endif
 }
 template <> inline __list_imp<void *>::node_allocator &__list_imp<void *>::node_alloc() {
     return fn_8001BDEC(reinterpret_cast<PtrList *>(this));
@@ -191,7 +196,7 @@ typedef std::__list_iterator<void *> PtrListIterator;
 
 /* The list's end position, as the list's iterator (the same function as fn_8001B674 above). */
 namespace PtrListEnd {
-extern "C" PtrListIterator fn_8001B674(PtrList *list);
+ALIAS_EXTERN_C PtrListIterator fn_8001B674(PtrList *list) ALIAS_OF(fn_8001B674);
 }
 
 /* The deleter's type, defined further down (see there). */
@@ -329,14 +334,14 @@ extern "C" UnkPathLink_80017DBC *fn_8001D514(UnkPathManager_8001B494 *manager, U
 
 namespace ret {
 /* The same functions, returning what they build. */
-extern "C" Mtx34f fn_8040B034(const Vec3f *offset);
-extern "C" Mtx34f fn_8040B0C0(float angle);
-extern "C" Mtx34f fn_8040B138(float angle);
-extern "C" Mtx34f fn_8040B1B0(float angle);
-extern "C" Fn8040CopyVector3 fn_800169F8(const Vec3f *v);
-extern "C" Vec3f fn_80016284(const UnkVecPair_8001C4B8 *axes);
-extern "C" UnkVec3_800496F8 fn_800496F8(const Mtx34f *m);
-extern "C" Mtx34f fn_8040B8FC(const Mtx34f *a, const Mtx34f *b);
+ALIAS_EXTERN_C Mtx34f fn_8040B034(const Vec3f *offset) ALIAS_OF(fn_8040B034);
+ALIAS_EXTERN_C Mtx34f fn_8040B0C0(float angle) ALIAS_OF(fn_8040B0C0);
+ALIAS_EXTERN_C Mtx34f fn_8040B138(float angle) ALIAS_OF(fn_8040B138);
+ALIAS_EXTERN_C Mtx34f fn_8040B1B0(float angle) ALIAS_OF(fn_8040B1B0);
+ALIAS_EXTERN_C Fn8040CopyVector3 fn_800169F8(const Vec3f *v) ALIAS_OF(fn_800169F8);
+ALIAS_EXTERN_C Vec3f fn_80016284(const UnkVecPair_8001C4B8 *axes) ALIAS_OF(fn_80016284);
+ALIAS_EXTERN_C UnkVec3_800496F8 fn_800496F8(const Mtx34f *m) ALIAS_OF(fn_800496F8);
+ALIAS_EXTERN_C Mtx34f fn_8040B8FC(const Mtx34f *a, const Mtx34f *b) ALIAS_OF(fn_8040B8FC);
 } // namespace ret
 
 /* Adds a joint to path in a list of joints (Game/PathData.cpp). */
@@ -518,7 +523,7 @@ extern "C" void fn_8001DB08(UnkPathManager_8001B494 *manager, const UnkPathPoint
         fn_8040C148(&pointMatrix,
                     &(const Mtx34f &)fn_8001E044(
                         &(const Mtx34f &)fn_8001E044(&matrix, &(const Mtx34f &)ret::fn_8040B034(
-                                                                  &(const Vec3f &)ret::fn_800169F8(&from->m_position))),
+                                                                  &PC_REF_CAST(const Vec3f &, ret::fn_800169F8(&from->m_position)))),
                         &pointMatrix));
         *reinterpret_cast<UnkVec3_800496F8 *>(&to->m_position) = fn_8001DFE8(&(const UnkVec3_800496F8 &)ret::fn_800496F8(&pointMatrix));
         if (turned) {

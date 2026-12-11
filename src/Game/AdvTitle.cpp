@@ -94,7 +94,7 @@ static inline int SameTexList(const Chao::CSD::RCPtr<Chao::CSD::CTexList> &a,
 }
 
 extern "C" {
-void *memset(void *dst, int value, unsigned long count);
+void *memset(void *dst, int value, mw_size_t count);
 /* The project's texture list (behaviour inferred; see Game/AdvOption.cpp). */
 Chao::CSD::RCPtr<Chao::CSD::CTexList> fn_8036C628(void *project);
 int fn_803A8DA8(const void *a, const void *b, unsigned long size); /* memcmp */

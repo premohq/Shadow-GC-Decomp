@@ -1,4 +1,4 @@
-#include "config.h"
+#include "app/settings.h"
 
 #include <cstdlib>
 #include <fstream>

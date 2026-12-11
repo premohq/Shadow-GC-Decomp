@@ -264,6 +264,9 @@ void EnemyAIState_EggPawnAI_WeaponAttack::vf_0x14() {
         }
         break;
     case 1:
+#ifdef TARGET_PC
+    { /* (PC: a scope for key, which the later cases may not jump past in standard C++.) */
+#endif
         void *key = m_ai->vfCtrl_0x10();
         if (!m_ai->m_enemy->field_0xA8.fn_801A68C0(key)) {
             m_ai->vfAI_0x3C();
@@ -272,6 +275,9 @@ void EnemyAIState_EggPawnAI_WeaponAttack::vf_0x14() {
             m_ai->m_step++;
         }
         break;
+#ifdef TARGET_PC
+    }
+#endif
     case 2:
         if (m_ai->m_body->vf_0x10()) {
             m_ai->m_enemy->m_status->vfStat_0x20(m_ai->m_body->vfPara_0x58(), true);

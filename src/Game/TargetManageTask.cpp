@@ -117,7 +117,7 @@ static inline void SetDistance(const boost::shared_ptr<Target> &t, const Vec3f &
 // fn_801E91D8: store distance
 static void fn_801E91D8(TargetEntry target, const Vector3 &position) {
     SetDistance(target->lock(), ((VectorSubtractFn)fn_8040CD74)(
-        &(const Vec3f &)target->lock().px->vf_0x08(VEC(position)), VEC(position)));
+        &PC_REF_CAST(const Vec3f &, target->lock().px->vf_0x08(VEC(position))), VEC(position)));
 }
 
 /* Whether the target is not active. */
@@ -147,7 +147,7 @@ static bool fn_801E9014(TargetEntry target, const Vector3 &position) {
         }
         Vec3f direction;
         fn_800091EC(&direction, &(const Vec3f &)fn_8040CEE8(&(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(
-                                    VEC(position), &(const Vec3f &)locked->vf_0x08(VEC(position)))));
+                                    VEC(position), &PC_REF_CAST(const Vec3f &, locked->vf_0x08(VEC(position))))));
         dot = fn_8040CF90(&direction, &locked->m_setPosition);
         limit = locked->field_0x24;
     }
@@ -195,7 +195,7 @@ static bool fn_801E8DE0(TargetEntry target, const Vector3 &position, const Vecto
                           float cosAngle) {
     Vec3f offset;
     fn_800091EC(&offset, &(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(
-                             &(const Vec3f &)target->lock()->vf_0x08(VEC(position)), VEC(position)));
+                             &PC_REF_CAST(const Vec3f &, target->lock()->vf_0x08(VEC(position))), VEC(position)));
     return !(fn_8040CF90(VEC(direction), &(const Vec3f &)fn_8040CEE8(&offset)) > cosAngle);
 }
 
@@ -263,13 +263,13 @@ boost::weak_ptr<Target> fn_801E848C(TargetSearchList *list, const Vec3f *positio
         }
     } else {
         nearestDistance = fn_8040CF2C(&(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(
-            &(const Vec3f &)locked->vf_0x08(position), position));
+            &PC_REF_CAST(const Vec3f &, locked->vf_0x08(position)), position));
     }
     for (++it; it != list->m_end; ++it) {
         locked = (*it)->lock();
         if (locked.get() != 0) {
             float distance = fn_8040CF2C(&(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(
-                &(const Vec3f &)locked->vf_0x08(position), position));
+                &PC_REF_CAST(const Vec3f &, locked->vf_0x08(position)), position));
             if (nearestDistance > distance) {
                 nearestDistance = distance;
                 nearest = *it;
@@ -380,7 +380,7 @@ TargetManageTask::~TargetManageTask() {}
 static void fn_801E784C(boost::weak_ptr<Target> target) {
     UnkSphere_8004E6CC sphere;
     UnkColor_8040D2D8 color(0x80, 0xFF, 0xFF, 0xFF);
-    fn_800091D0(&sphere.m_center, &(const Vec3f &)target.lock()->fn_801E7410());
+    fn_800091D0(&sphere.m_center, &PC_REF_CAST(const Vec3f &, target.lock()->fn_801E7410()));
     sphere.m_radius = 11.0f;
     fn_802E0F3C(&sphere, (const UnkDrawColor_802E0E84 *)&color);
 }

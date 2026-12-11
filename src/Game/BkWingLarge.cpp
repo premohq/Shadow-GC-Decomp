@@ -168,7 +168,7 @@ static u8 lbl_80580B50[0xD8];
 static Vec3f lbl_80580C28(0.0f, 0.0f, 0.0f);
 static UnkRotation_801910D4 lbl_80580C34(0.0f, 0.0f, 0.0f);
 static UnkAttackObjectParam_80190D0C lbl_80580C40(5.0f, 0, 2, 6, 1.0f, 4, 0x40, 6,
-                                       *fn_800091EC(&(Vec3f &)Vec3f(), &lbl_80580C28),
+                                       *fn_800091EC(&PC_REF_CAST(Vec3f &, Vec3f()), &lbl_80580C28),
                                        lbl_80580C34);
 // lbl_80580C78: unknown bss 1
 static u8 lbl_80580C78[0x120];

@@ -16,6 +16,9 @@
 #include "CRI/c8.h"
 
 Sint32 fn_803CC9D0(const char *name, Sint32 *value); /* reads a numeric setting by name */
+#ifdef TARGET_PC
+long long OSGetTime(void);
+#endif
 
 /* The timer's channel (-1: none), its initialisation count and its time-base frequency. */
 Sint32 lbl_805DD6E8;
@@ -175,11 +178,20 @@ Uint64 fn_80402558(void) {
         return 0;
     }
     do {
+#ifdef TARGET_PC
+        { /* (PC: the OS time base, at the GameCube timer rate; see pc/src/platform.) */
+            Uint64 t = (Uint64)OSGetTime();
+            hi = (Sint32)(t >> 32);
+            lo = (Sint32)t;
+            hi2 = hi;
+        }
+#else
         asm { /* the time base registers */
             mftbu hi
             mftb lo
             mftbu hi2
         }
+#endif
     } while (hi2 != hi);
     return ((Uint64)hi << 32) | (Uint32)lo;
 }
@@ -207,7 +219,11 @@ void fn_804025CC(Sint32 ch) {
         lbl_805DD6F0 = 1;
         return;
     }
+#ifdef TARGET_PC
+    lbl_805DD6F0 = PC_GC_BUS_CLOCK >> 2; /* the bus clock / 4 */
+#else
     lbl_805DD6F0 = *(Uint32 *)0x800000F8 >> 2; /* the bus clock / 4 */
+#endif
 }
 
 void fn_80402680(SfGqrSave *save) {
@@ -217,6 +233,7 @@ void fn_80402680(SfGqrSave *save) {
     register Uint32 g5 = save->gqr[3];
     register Uint32 g6 = save->gqr[4];
     register Uint32 g7 = save->gqr[5];
+#ifndef TARGET_PC
     asm { /* the graphics quantisation registers */
         mtspr GQR2, g2
         mtspr GQR3, g3
@@ -225,10 +242,14 @@ void fn_80402680(SfGqrSave *save) {
         mtspr GQR6, g6
         mtspr GQR7, g7
     }
+#endif
 }
 
 void fn_804026B4(SfGqrSave *save) {
     register Uint32 g2, g3, g4, g5, g6, g7;
+#ifdef TARGET_PC
+    g2 = g3 = g4 = g5 = g6 = g7 = 0; /* (PC: no quantisation registers; the C code converts values itself.) */
+#else
     asm { /* the graphics quantisation registers */
         mfspr g2, GQR2
         mfspr g3, GQR3
@@ -237,6 +258,7 @@ void fn_804026B4(SfGqrSave *save) {
         mfspr g6, GQR6
         mfspr g7, GQR7
     }
+#endif
     save->gqr[0] = g2;
     save->gqr[1] = g3;
     save->gqr[2] = g4;

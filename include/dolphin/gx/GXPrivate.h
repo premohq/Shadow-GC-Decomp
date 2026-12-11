@@ -9,6 +9,36 @@
 #include <dolphin/os.h>
 #include <dolphin/base/PPCArch.h>
 
+#ifdef TARGET_PC
+/* PC: there is no write-gather pipe. GXWGFifo is an object whose stores go nowhere; the macros
+ * pass each value to the GX backend's command stream (pc/src/gfx), which decodes it as the
+ * graphics processor would. Code that stores to GXWGFifo directly has to use the macros. */
+typedef union GXPcWGPipe {
+    u8 u8;
+    s8 s8;
+    u16 u16;
+    s16 s16;
+    u32 u32;
+    s32 s32;
+    f32 f32;
+} GXPcWGPipe;
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern volatile GXPcWGPipe GXWGFifo;
+void GXPcFifoWriteU8(u8 v);
+void GXPcFifoWriteU16(u16 v);
+void GXPcFifoWriteU32(u32 v);
+void GXPcFifoWriteF32(f32 v);
+#ifdef __cplusplus
+}
+#endif
+#define GX_WRITE_U8(v) GXPcFifoWriteU8((u8)(v))
+#define GX_WRITE_U16(v) GXPcFifoWriteU16((u16)(v))
+#define GX_WRITE_U32(v) GXPcFifoWriteU32((u32)(v))
+#define GX_WRITE_F32(v) GXPcFifoWriteF32((f32)(v))
+#define GX_WRITE_S16(v) GXPcFifoWriteU16((u16)(s16)(v))
+#else
 /* Everything written to this address goes through the write-gather pipe into the CPU FIFO. */
 volatile union {
     u8 u8;
@@ -24,6 +54,8 @@ volatile union {
 #define GX_WRITE_U16(v) (GXWGFifo.u16 = (u16)(v))
 #define GX_WRITE_U32(v) (GXWGFifo.u32 = (u32)(v))
 #define GX_WRITE_F32(v) (GXWGFifo.f32 = (f32)(v))
+#define GX_WRITE_S16(v) (GXWGFifo.s16 = (s16)(v))
+#endif
 
 /* Command-processor, transform-unit and raster (BP) register loads. */
 #define GX_WRITE_CP_REG(addr, v)                                                                   \

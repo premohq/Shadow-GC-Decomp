@@ -174,7 +174,7 @@ void ControlGun::vf_0x0C(float dt) {
             if (m_owner->m_player->m_target && m_owner->m_player->m_target->vf_0x14()) {
                 m_reload = m_gun->vf_0x34(
                     &m_owner->m_player->field_0x18,
-                    &(const Vec3f &)m_owner->m_player->m_target->vf_0x20());
+                    &PC_REF_CAST(const Vec3f &, m_owner->m_player->m_target->vf_0x20()));
             } else {
                 m_reload = m_gun->vf_0x30(&m_owner->m_player->field_0x18);
             }

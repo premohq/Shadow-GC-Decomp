@@ -151,6 +151,12 @@ void fn_803DE58C(MpvHandle *h, s32 n) {
 }
 
 /* Copies a skipped macroblock from the reference picture to the frame.  Hand-written assembly (no prologue, dcbz on the destination lines, double-word FPR copies, registers used straight from the caller's arguments). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DE67C(MpvMbPos *pos, MpvPlanes *dst, MpvPlanes *src) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803DE67C(MpvMbPos *pos, MpvPlanes *dst, MpvPlanes *src) {
     nofralloc
     lwz      r7, 0x0(r3)
@@ -512,6 +518,7 @@ L_803DEA78:
     stfd     f1, 0x8(r5)
     blr
 }
+#endif
 
 /* Skipped macroblocks of a predicted picture: copied from the forward reference. */
 #pragma opt_dead_assignments off
@@ -558,6 +565,12 @@ void fn_803DEC08(MpvHandle *h, s32 n) {
 #pragma opt_propagation reset
 
 /* Inverse DCT of the blocks, added to the prediction.  Hand-written assembly (no prologue, dcbz on the destination lines, paired-single arithmetic, registers used straight from the caller's arguments). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DED2C(MpvBlkInfo *blk, MpvBlockDst *blocks, s32 n) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803DED2C(MpvBlkInfo *blk, MpvBlockDst *blocks, s32 n) {
     nofralloc
     lis      r6, lbl_80518530@ha
@@ -824,8 +837,15 @@ L_803DF110:
     blt      L_803DED50
     blr
 }
+#endif
 
 /* Adds the coded blocks to the prediction.  Hand-written assembly (no prologue, dcbz on the destination lines, paired-single loads and stores, registers used straight from the caller's arguments). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DF124(MpvBlkInfo *blk, MpvBlockDst *blocks, s32 n) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803DF124(MpvBlkInfo *blk, MpvBlockDst *blocks, s32 n) {
     nofralloc
     lwz      r6, 0x4(r3)
@@ -996,6 +1016,7 @@ L_803DF38C:
     blt      L_803DF134
     blr
 }
+#endif
 
 /* Predicts the three planes of a macroblock from ref with the motion vector mv: works out the
  * macroblock's offsets in the frame (into pos), then hands each block to the motion-compensation
@@ -1114,6 +1135,12 @@ void fn_803DF6CC(MpvHandle *h) {
 }
 
 /* Stores the inverse-DCT output of intra blocks.  Hand-written assembly (no prologue, dcbz on the destination lines, paired-single quantised loads and stores, registers used straight from the caller's arguments). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DF780(void *work, MpvBlockDst *blocks, u8 *clip) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803DF780(void *work, MpvBlockDst *blocks, u8 *clip) {
     nofralloc
     addi     r4, r4, 0x4
@@ -1217,6 +1244,7 @@ L_803DF8F0:
     bgt      L_803DF788
     blr
 }
+#endif
 
 /* An intra macroblock. */
 #pragma opt_dead_assignments off

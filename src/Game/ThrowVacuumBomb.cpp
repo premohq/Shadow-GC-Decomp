@@ -108,7 +108,7 @@ void Bomb::vf_0x10() {}
 
 void Bomb::vf_0x14() {
     Vec3f position;
-    fn_800091EC(&position, &(const Vec3f &)fn_8027CE48());
+    fn_800091EC(&position, &PC_REF_CAST(const Vec3f &, fn_8027CE48()));
     switch (m_type) {
     case 0:
         ::Bomb::BombBlast::fn_800ED9E8(position);
@@ -122,7 +122,7 @@ void Bomb::vf_0x14() {
 void Bomb::fn_8033EDC4() {
     if (m_model.get() != 0) {
         Vec3f position;
-        fn_800091EC(&position, &(const Vec3f &)fn_8027CE48());
+        fn_800091EC(&position, &PC_REF_CAST(const Vec3f &, fn_8027CE48()));
         Mtx34f matrix;
         Mtx34f translation;
         fn_8040B034(&translation, &position);

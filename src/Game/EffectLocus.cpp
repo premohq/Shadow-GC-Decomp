@@ -66,7 +66,7 @@ class EffectLocusExecUnit {
     EffectLocusExecUnit();
     virtual ~EffectLocusExecUnit();
 
-    static void *operator new(new_size_t) {
+    static void *operator new(mw_size_t) {
         return fn_8042A5D0()->fn_8042A50C();
     }
     static void operator delete(void *p);

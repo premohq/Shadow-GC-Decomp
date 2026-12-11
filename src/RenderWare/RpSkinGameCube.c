@@ -454,14 +454,20 @@ void fn_8044D554(R2Skin *skin, R2Matrix *matrices, void *srcPositions, void *dst
         job.componentSize = 4;
     }
     /* The GQRs are special registers C cannot reach. */
+#ifdef TARGET_PC
+    gqr = 0;
+#else
     asm {
         mfspr gqr, GQR5
     }
+#endif
     savedGqr5 = gqr;
+#ifndef TARGET_PC
     asm {
         mtspr GQR5, gqr5
         mtspr GQR6, gqr6
     }
+#endif
     switch (skin->maxWeights) {
     case 1: {
         R2V3d *dst = dstPositions;
@@ -484,9 +490,11 @@ void fn_8044D554(R2Skin *skin, R2Matrix *matrices, void *srcPositions, void *dst
         break;
     }
     gqr = savedGqr5;
+#ifndef TARGET_PC
     asm {
         mtspr GQR5, gqr
     }
+#endif
     DCFlushRange(dstPositions, (numVertices * (job.componentSize * 3) + 31) & ~31);
     fn_80394F2C();
 }
@@ -531,15 +539,21 @@ void fn_8044D6E8(R2Skin *skin, R2Matrix *matrices, void *srcPositions, void *src
         job.unk18 = 0;
     }
     /* The GQRs are special registers C cannot reach. */
+#ifdef TARGET_PC
+    gqr = 0;
+#else
     asm {
         mfspr gqr, GQR5
     }
+#endif
     savedGqr5 = gqr;
+#ifndef TARGET_PC
     asm {
         mtspr GQR5, gqr5
         mtspr GQR6, gqr6
         mtspr GQR7, gqr7
     }
+#endif
     switch (skin->maxWeights) {
     case 1: {
         R2V3d *srcNrm = srcNormals;
@@ -568,9 +582,11 @@ void fn_8044D6E8(R2Skin *skin, R2Matrix *matrices, void *srcPositions, void *src
         break;
     }
     gqr = savedGqr5;
+#ifndef TARGET_PC
     asm {
         mtspr GQR5, gqr
     }
+#endif
     {
         /* the positions rounded up to 32 bytes, then the normals; the size added up in two
          * statements is scheduled as retail's (wave 56) */
@@ -2008,6 +2024,13 @@ R2ResEntry *fn_80450938(R2Geometry *geometry, void *owner, R2ResEntry **ownerRef
  * psq_lux/psq_lu, transforms with ps_madds0/ps_madds1 blocks, compares weights into cr5-cr7
  * (ps_cmpo1) and writes back with psq_stux.
  * fn_80450D6C: the bone matrix palette, skin-to-bone times bone for each used bone. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80450D6C(R2Matrix *out, const R2Matrix *skinToBone, const R2Matrix *bones,
+                     const R2Matrix *last, const u8 *usedBones, u32 numUsedBones) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80450D6C(R2Matrix *out, const R2Matrix *skinToBone, const R2Matrix *bones,
                      const R2Matrix *last, const u8 *usedBones, u32 numUsedBones) {
     nofralloc
@@ -2140,8 +2163,15 @@ L_80450DE0:
     addi r1, r1, 152
     blr
 }
+#endif
 
 /* fn_80450F68: the blend job, positions only, two weights per vertex. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80450F68(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80450F68(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
     nofralloc
     stwu r1, -24(r1)
@@ -2218,8 +2248,15 @@ L_80451070:
     addi r1, r1, 24
     blr
 }
+#endif
 
 /* fn_80451080: the blend job, positions and normals, two weights per vertex. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80451080(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80451080(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
     nofralloc
     stwu r1, -88(r1)
@@ -2343,8 +2380,15 @@ L_80451220:
     addi r1, r1, 88
     blr
 }
+#endif
 
 /* fn_80451254: the blend job, positions only, three weights per vertex. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80451254(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80451254(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
     nofralloc
     stwu r1, -24(r1)
@@ -2443,8 +2487,15 @@ L_804513B4:
     addi r1, r1, 24
     blr
 }
+#endif
 
 /* fn_804513C4: the blend job, positions and normals, three weights per vertex. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_804513C4(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_804513C4(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
     nofralloc
     stwu r1, -88(r1)
@@ -2600,8 +2651,15 @@ L_804515E0:
     addi r1, r1, 88
     blr
 }
+#endif
 
 /* fn_80451618: the blend job, positions only, four weights per vertex. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80451618(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80451618(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
     nofralloc
     stwu r1, -24(r1)
@@ -2716,8 +2774,15 @@ L_804517B8:
     addi r1, r1, 24
     blr
 }
+#endif
 
 /* fn_804517C8: the blend job, positions and normals, four weights per vertex. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_804517C8(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_804517C8(const R2Matrix *matrices, R2Skin *skin, R2SkinBlendJob *job) {
     nofralloc
     stwu r1, -80(r1)
@@ -2893,6 +2958,7 @@ L_80451A3C:
     addi r1, r1, 80
     blr
 }
+#endif
 
 void *fn_80451A6C(u32 *context, u32 *node) {
     if (fn_804A8478(node) != 0) {

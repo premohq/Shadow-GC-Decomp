@@ -1210,7 +1210,7 @@ set(PC_RW_UNITS
     src/RenderWare/RxDependencyChase.c
 )
 
-# GameCube system code the port replaces with pc/platform (not built).
+# GameCube system code the port replaces with pc/src (not built).
 set(PC_REPLACED_UNITS
     src/Runtime.PPCEABI.H/__mem.c
     src/Runtime.PPCEABI.H/__va_arg.c

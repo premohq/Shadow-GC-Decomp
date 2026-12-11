@@ -2,8 +2,12 @@
 # pc/tools/port_status.py, so both compile the same way. ${ROOT} is the repository root.
 
 [common]
---target=i686-pc-windows-msvc
-/FI${ROOT}/pc/include/pc/compat.h
+# The Itanium C++ ABI on the Windows C runtime. Its names, like MWCC's, leave out variable types
+# and return types, so declarations that link on the GameCube link here too. pc/src/platform/runtime.cpp
+# is its runtime support.
+--target=i686-pc-windows-itanium
+/clang:-fpcc-struct-return
+/FI${ROOT}/pc/include/port/prelude.h
 /I${ROOT}/pc/include
 /I${ROOT}/include
 /I${ROOT}/src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include
@@ -14,9 +18,16 @@
 /O2
 /Z7
 /GR
-/EHsc
+# The game is built without exceptions and is single-threaded where it has statics in functions.
+/EHs-c-
+/Zc:threadSafeInit-
+/GS-
 -fno-strict-aliasing
 -fms-extensions
+# The front end's Microsoft compatibility mode (the default for MSVC targets, not for this one):
+# template bodies checked when instantiated, and MWCC-like leniency with function pointers.
+/clang:-fms-compatibility
+/clang:-fdelayed-template-parsing
 -Wno-everything
 -ferror-limit=50
 

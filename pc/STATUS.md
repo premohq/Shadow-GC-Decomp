@@ -6,113 +6,26 @@ for 32-bit Windows. A unit counts once it compiles; linking and running are trac
 
 | Library | Compiles | Units | % |
 | ------- | -------: | ----: | -: |
-| Cri | 86 | 95 | 90.5 |
-| Game | 940 | 1001 | 93.9 |
-| RenderWare | 95 | 105 | 90.5 |
-| **All** | **1121** | **1201** | **93.3** |
+| Cri | 95 | 95 | 100.0 |
+| Game | 1001 | 1001 | 100.0 |
+| RenderWare | 105 | 105 | 100.0 |
+| **All** | **1201** | **1201** | **100.0** |
 
-## Most common first errors
 
-| Units | Error |
-| ----: | ----- |
-| 22 | `C-style cast from rvalue to reference type '...'` |
-| 10 | `explicit specialization of '...' after instantiation` |
-| 9 | `conflicting types for '...'` |
-| 7 | `use of undeclared label '...'` |
-| 5 | `expected '...' after '...'` |
-| 5 | `functions that differ only in their return type cannot be overloaded` |
-| 5 | `virtual function '...' has a different return type ('...' (aka '...')) than the function it overrides (which has return type '...')` |
-| 4 | `expected '...' after top level declarator` |
-| 2 | `reinterpret_cast from rvalue to reference type '...' (aka '...')` |
-| 2 | `cannot form a reference to '...'` |
-| 2 | `declaration of '...' has a different language linkage` |
-| 1 | `expected '...', '...', '...', or '...'` |
-| 1 | `unknown token in expression` |
-| 1 | `reinterpret_cast from rvalue to reference type '...'` |
-| 1 | `no type named '...' in namespace '...'` |
-| 1 | `cannot jump from switch statement to this case label` |
-| 1 | `non-const lvalue reference to type '...' (aka '...') cannot bind to a value of unrelated type '...' (aka '...')` |
-| 1 | `unexpected type name '...': expected expression` |
+## Placeholders (37)
 
-## Failing units
+Routines whose PowerPC assembly has no C version yet. They log their first call
+and return; the PC RenderWare driver and movie decoder replace them (pc/ROADMAP.md).
 
-- `src/CRI/cftcnv.c`: src/CRI/cftcnv.c:514: expected 'volatile', 'inline', 'goto', or '('
-- `src/CRI/dct.c`: src/CRI/dct.c:194: expected '(' after 'asm'
-- `src/CRI/mpv_gc.c`: src/CRI/mpv_gc.c:17: use of undeclared label 'GQR4'
-- `src/CRI/mpv_idct.c`: src/CRI/mpv_idct.c:154: expected '(' after 'asm'
-- `src/CRI/mpv_lib.c`: src/CRI/mpv_lib.c:412: use of undeclared label 'r0'
-- `src/CRI/mpv_mc.c`: src/CRI/mpv_mc.c:37: unknown token in expression
-- `src/CRI/mpv_mc2.c`: src/CRI/mpv_mc2.c:56: expected '(' after 'asm'
-- `src/CRI/mpv_vlc.c`: src/CRI/mpv_vlc.c:257: expected '(' after 'asm'
-- `src/CRI/sftmr.c`: src/CRI/sftmr.c:221: use of undeclared label 'GQR2'
-- `src/Game/AdvBattleMode.cpp`: src/Game/AdvBattleMode.cpp:146: conflicting types for 'memset'
-- `src/Game/AdvSelectMode.cpp`: src/Game/AdvSelectMode.cpp:128: conflicting types for 'memset'
-- `src/Game/AdvTitle.cpp`: src/Game/AdvTitle.cpp:97: conflicting types for 'memset'
-- `src/Game/BkChaos.cpp`: src/Game/BkChaos.cpp:556: reinterpret_cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/BkWingLarge.cpp`: src/Game/BkWingLarge.cpp:171: C-style cast from rvalue to reference type 'Vec3f &'
-- `src/Game/BoostThrowException.cpp`: src/Game/BoostThrowException.cpp:8: no type named 'exception' in namespace 'std'
-- `src/Game/BossCameraLamborghini.cpp`: src/Game/BossCameraLamborghini.cpp:275: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/BossSonicDesireMove.cpp`: src/Game/BossSonicDesireMove.cpp:192: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/BulletCannon.cpp`: src/Game/BulletCannon.cpp:246: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/BulletUtil.cpp`: src/Game/BulletUtil.cpp:448: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/DebugDisp.cpp`: src/Game/DebugDisp.cpp:81: functions that differ only in their return type cannot be overloaded
-- `src/Game/DeltaMorphAnimManagerTask.cpp`: src/Game/DeltaMorphAnimManagerTask.cpp:205: reinterpret_cast from rvalue to reference type 'const UnkDeltaMorphAnimManager_801DE414::ClumpMap::value_type &' (aka 'const pair<const std::basic_string<char, std::char_traits<char>, std::allocator<char>>, UnkDeltaMorphClump_801DE058> &')
-- `src/Game/EffectSystemUSA.cpp`: include/boost/shared_ptr.hpp:276: cannot form a reference to 'void'
-- `src/Game/EggLastMechCamera.cpp`: src/Game/EggLastMechCamera.cpp:68: functions that differ only in their return type cannot be overloaded
-- `src/Game/EggPawnAI.cpp`: src/Game/EggPawnAI.cpp:275: cannot jump from switch statement to this case label
-- `src/Game/EnemyMoveCommon.cpp`: src/Game/EnemyMoveCommon.cpp:143: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/EnemyVacuumBullet.cpp`: src/Game/EnemyVacuumBullet.cpp:93: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/FleetHolder.cpp`: src/Game/FleetHolder.cpp:850: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/GunBigfoot.cpp`: src/Game/GunBigfoot.cpp:189: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/ItemIconManagerTask.cpp`: src/Game/ItemIconManagerTask.cpp:31: conflicting types for 'memset'
-- `src/Game/NpcControlSonicType.cpp`: src/Game/NpcControlSonicType.cpp:511: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/PathCtrl.cpp`: src/Game/PathCtrl.cpp:84: functions that differ only in their return type cannot be overloaded
-- `src/Game/PlayerActingInput.cpp`: include/Game/CharCommand.h:687: virtual function 'vf_0x10' has a different return type ('std::string' (aka 'basic_string<char>')) than the function it overrides (which has return type 'void')
-- `src/Game/PlayerBase.cpp`: include/Game/CharCommand.h:687: virtual function 'vf_0x10' has a different return type ('std::string' (aka 'basic_string<char>')) than the function it overrides (which has return type 'void')
-- `src/Game/PlayerBehaviorAirAttack.cpp`: src/Game/PlayerBehaviorAirAttack.cpp:207: C-style cast from rvalue to reference type 'Vec3f &'
-- `src/Game/PlayerBehaviorDamage.cpp`: src/Game/PlayerBehaviorDamage.cpp:140: C-style cast from rvalue to reference type 'Vec3f &'
-- `src/Game/PlayerBehaviorEdgeHang.cpp`: src/Game/PlayerBehaviorEdgeHang.cpp:403: C-style cast from rvalue to reference type 'Vec3f &'
-- `src/Game/PlayerBehaviorGround.cpp`: src/Game/PlayerBehaviorGround.cpp:524: C-style cast from rvalue to reference type 'Vec3f &'
-- `src/Game/PlayerBehaviorSuper.cpp`: src/Game/PlayerBehaviorSuper.cpp:210: C-style cast from rvalue to reference type 'Vec3f &'
-- `src/Game/PlayerControlUserInput.cpp`: src/Game/PlayerControlUserInput.cpp:368: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/PlayerMotion.cpp`: src/Game/PlayerMotion.cpp:81: conflicting types for 'memset'
-- `src/Game/PlayerShadowWeaponGun.cpp`: src/Game/PlayerShadowWeaponGun.cpp:177: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/PooledListPool.cpp`: include/boost/shared_ptr.hpp:276: cannot form a reference to 'void'
-- `src/Game/ScoreData.cpp`: src/Game/ScoreData.cpp:14: conflicting types for 'memset'
-- `src/Game/SetCameraDataManager.cpp`: src/Game/SetCameraDataManager.cpp:20: conflicting types for 'memset'
-- `src/Game/SonicUSAEuler.cpp`: src/Game/SonicUSAEuler.cpp:142: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/StageActionManager.cpp`: src/Game/StageActionManager.cpp:13: conflicting types for 'memset'
-- `src/Game/StageInitalizeTask.cpp`: src/Game/StageInitalizeTask.cpp:23: conflicting types for 'memset'
-- `src/Game/TCsdSystem.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/TPjsCsd.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/TVehicleBase.cpp`: src/Game/TVehicleBase.cpp:79: declaration of 'lbl_805E07A0' has a different language linkage
-- `src/Game/TVehicleCarMove.cpp`: include/Game/CharCommand.h:687: virtual function 'vf_0x10' has a different return type ('std::string' (aka 'basic_string<char>')) than the function it overrides (which has return type 'void')
-- `src/Game/TargetManageTask.cpp`: src/Game/TargetManageTask.cpp:120: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/TextureUVAnimManagerTask.cpp`: src/Game/TextureUVAnimManagerTask.cpp:142: reinterpret_cast from rvalue to reference type 'const UnkUVAnimManager_801EB994::ClumpMap::value_type &' (aka 'const pair<const std::basic_string<char, std::char_traits<char>, std::allocator<char>>, UnkUVAnimClump_801EB5CC> &')
-- `src/Game/ThrowContainer.cpp`: src/Game/ThrowContainer.cpp:117: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/ThrowVacuumBomb.cpp`: src/Game/ThrowVacuumBomb.cpp:111: C-style cast from rvalue to reference type 'const Vec3f &'
-- `src/Game/UnkCollisionQuery_80020D40.cpp`: src/Game/UnkCollisionQuery_80020D40.cpp:311: functions that differ only in their return type cannot be overloaded
-- `src/Game/UnkPathManager_8001B494.cpp`: src/Game/UnkPathManager_8001B494.cpp:182: non-const lvalue reference to type '__list_imp<void *>::size_type' (aka 'unsigned int') cannot bind to a value of unrelated type 'u32' (aka 'unsigned long')
-- `src/Game/UnkSphereTriangle_8002483C.cpp`: src/Game/UnkSphereTriangle_8002483C.cpp:150: functions that differ only in their return type cannot be overloaded
-- `src/Game/VehicleAirSaucer.cpp`: include/Game/CharCommand.h:687: virtual function 'vf_0x10' has a different return type ('std::string' (aka 'basic_string<char>')) than the function it overrides (which has return type 'void')
-- `src/Game/VehicleBirdPath.cpp`: src/Game/VehicleBirdPath.cpp:46: declaration of 'lbl_805E07A0' has a different language linkage
-- `src/Game/VehicleWalker.cpp`: include/Game/CharCommand.h:687: virtual function 'vf_0x10' has a different return type ('std::string' (aka 'basic_string<char>')) than the function it overrides (which has return type 'void')
-- `src/Game/WeaponAirBolt.cpp`: src/Game/WeaponAirBolt.cpp:89: C-style cast from rvalue to reference type 'UnkShotInfo_80051D10 &'
-- `src/Game/csdmMotionPalette.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/csdmMotionPattern.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/csdmNode.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/csdmProject.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/csdmScene.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/csdmSceneList.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/csdmSceneObserver.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/Game/csdmScenePlayMode.cpp`: include/Game/CsdScene.h:287: explicit specialization of '~UnkCObserver_80365054' after instantiation
-- `src/RenderWare/RpDMorphGameCube.c`: src/RenderWare/RpDMorphGameCube.c:495: use of undeclared label 'GQR6'
-- `src/RenderWare/RpInterpolatorGameCube.c`: src/RenderWare/RpInterpolatorGameCube.c:185: expected '(' after 'asm'
-- `src/RenderWare/RpMultiTextureGameCube.c`: src/RenderWare/RpMultiTextureGameCube.c:395: use of undeclared label 'GQR5'
-- `src/RenderWare/RpPTankGameCubeRender.c`: src/RenderWare/RpPTankGameCubeRender.c:89: use of undeclared label 'GQR6'
-- `src/RenderWare/RpSkinGameCube.c`: src/RenderWare/RpSkinGameCube.c:463: use of undeclared label 'GQR6'
-- `src/RenderWare/RwGameCubeDevice.c`: include/dolphin/gx/GXPrivate.h:21: expected ';' after top level declarator
-- `src/RenderWare/RwGameCubeIm2D.c`: include/dolphin/gx/GXPrivate.h:21: expected ';' after top level declarator
-- `src/RenderWare/RwGameCubeRasterRender.c`: include/dolphin/gx/GXPrivate.h:21: expected ';' after top level declarator
-- `src/RenderWare/RwIm3DGameCubePipes.c`: include/dolphin/gx/GXPrivate.h:21: expected ';' after top level declarator
-- `src/RenderWare/RwPowerPipe.c`: src/RenderWare/RwPowerPipe.c:180: unexpected type name 'RwDlNodeDefinition': expected expression
+| Unit | Routines |
+| ---- | -------- |
+| `src/CRI/cftcnv.c` | fn_804091B4, fn_8040977C |
+| `src/CRI/dct.c` | fn_803D2C0C |
+| `src/CRI/mpv_idct.c` | fn_803DE67C, fn_803DED2C, fn_803DF124, fn_803DF780 |
+| `src/CRI/mpv_mc.c` | fn_803DA83C, fn_803DA96C, fn_803DAD58, fn_803DB088 |
+| `src/CRI/mpv_mc2.c` | fn_803DFAF8, fn_803DFD24, fn_803E0194, fn_803E0654 |
+| `src/RenderWare/RpDMorphGameCube.c` | fn_804459C0, fn_80445AE8, fn_80445C00 |
+| `src/RenderWare/RpInterpolatorGameCube.c` | fn_804649C0 |
+| `src/RenderWare/RpMultiTextureGameCube.c` | fn_804A8558 |
+| `src/RenderWare/RpPTankGameCubeRender.c` | fn_8044920C, fn_804495D0, fn_80449994, fn_80449D5C, fn_8044A168, fn_8044A540, fn_8044A93C, fn_8044ADA8, fn_8044B210, fn_8044B654 |
+| `src/RenderWare/RpSkinGameCube.c` | fn_80450D6C, fn_80450F68, fn_80451080, fn_80451254, fn_804513C4, fn_80451618, fn_804517C8 |

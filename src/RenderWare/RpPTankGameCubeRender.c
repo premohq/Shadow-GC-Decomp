@@ -85,10 +85,12 @@ static inline void PTankSetFormatGQRs(const R2VertexDesc *desc) {
         gqr7 = types[desc->type[1]] | (normalFracs[desc->type[1]] << 8);
         gqr7 |= gqr7 << 16;
     }
+#ifndef TARGET_PC
     asm {
         mtspr GQR6, gqr6
         mtspr GQR7, gqr7
     }
+#endif
 }
 
 /* The pipeline's render callback: one vertex format, channel and TEV set-up for the tank, then
@@ -228,6 +230,12 @@ const f32 *PTankSineCoefficientsPtr = PTankSineCoefficients;
  * own frame and save r14-r31, f14-f31 and the condition register themselves (mfcr/stw, stw by
  * stw), test the platform flags into cr1-cr7, read the arrays through GQR6/GQR7 with psq_l and
  * write the FIFO with psq_st, none of which a compiler prologue or GC/2.7's code does. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8044920C(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_8044920C(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -499,7 +507,14 @@ L_80449530:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_804495D0(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_804495D0(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -771,7 +786,14 @@ L_804498F4:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80449994(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80449994(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -1044,7 +1066,14 @@ L_80449CBC:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80449D5C(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80449D5C(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -1334,7 +1363,14 @@ L_8044A0C8:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8044A168(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_8044A168(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -1611,7 +1647,14 @@ L_8044A4A0:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8044A540(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_8044A540(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -1897,7 +1940,14 @@ L_8044A89C:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8044A93C(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_8044A93C(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -2211,7 +2261,14 @@ L_8044AD08:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8044ADA8(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_8044ADA8(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -2524,7 +2581,14 @@ L_8044B170:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8044B210(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_8044B210(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -2828,7 +2892,14 @@ L_8044B5B4:
     addi r1, r1, 232
     blr
 }
+#endif
 
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8044B654(u16 numParticles, u32 platFlags, void *arrays) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_8044B654(u16 numParticles, u32 platFlags, void *arrays) {
     nofralloc
     stwu r1, -232(r1)
@@ -3139,3 +3210,4 @@ L_8044BA14:
     addi r1, r1, 232
     blr
 }
+#endif

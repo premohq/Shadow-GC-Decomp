@@ -139,8 +139,8 @@ Vec3f fn_80410204(const UnkQuatf_801B1DD4 &q, int order) {
     case 1:
         break;
     case 2:
-        fn_800091D0(&up, &(const Vec3f &)fn_8040B67C(&m, &(const Vec3f &)Vec3f(0.0f, 1.0f, 0.0f)));
-        fn_800091D0(&forward, &(const Vec3f &)fn_8040B67C(&m, &(const Vec3f &)Vec3f(0.0f, 0.0f, -1.0f)));
+        fn_800091D0(&up, &PC_REF_CAST(const Vec3f &, fn_8040B67C(&m, &(const Vec3f &)Vec3f(0.0f, 1.0f, 0.0f))));
+        fn_800091D0(&forward, &PC_REF_CAST(const Vec3f &, fn_8040B67C(&m, &(const Vec3f &)Vec3f(0.0f, 0.0f, -1.0f))));
         return fn_8040F364(&forward, &up);
     }
     return Vec3f(0.0f, 0.0f, 0.0f);
@@ -254,10 +254,10 @@ Fn8040CopyVector3 fn_8040FC3C(const UnkSegment_8040FB88 *segment, const Vec3f *p
 /* Whether point lies between the planes through the segment's ends across it. */
 bool fn_8040FB88(const UnkSegment_8040FB88 *segment, const Vec3f *point) {
     Fn8040CopyVector3 direction(fn_8040CD74(segment->m_end, segment->m_start));
-    if (fn_8040CF90((const Vec3f &)fn_8040CD74(*point, segment->m_start), (const Vec3f &)direction) < 0.0f) {
+    if (fn_8040CF90(PC_REF_CAST(const Vec3f &, fn_8040CD74(*point, segment->m_start)), (const Vec3f &)direction) < 0.0f) {
         return false;
     }
-    return !(fn_8040CF90((const Vec3f &)fn_8040CD74(*point, segment->m_end), (const Vec3f &)direction) > 0.0f);
+    return !(fn_8040CF90(PC_REF_CAST(const Vec3f &, fn_8040CD74(*point, segment->m_end)), (const Vec3f &)direction) > 0.0f);
 }
 
 /* A matrix's translation. */

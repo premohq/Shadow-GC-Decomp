@@ -1,6 +1,6 @@
 // GameCube disc access for the PC port: the game's files, read straight from a disc image
 // (raw .iso/.gcm) or from a folder extracted with Dolphin ("Extract Entire Disc": sys/ and files/).
-// The Dolphin SDK's DVD functions (pc/platform/dvd.cpp, to come) sit on top of this.
+// The Dolphin SDK's DVD functions (dvd.cpp) sit on top of this.
 #pragma once
 
 #include <cstdint>

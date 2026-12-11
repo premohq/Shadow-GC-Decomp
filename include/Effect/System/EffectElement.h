@@ -109,7 +109,7 @@ class EffectElement {
     virtual void vf_0x0C(float dt) = 0;
     virtual void vf_0x10() = 0;
     /* Elements live in the effect system's memory (see Game/EffectManagerPJS.cpp). */
-    static void *operator new(new_size_t size) {
+    static void *operator new(mw_size_t size) {
         return fn_8042A5D0()->vf_0x10(size);
     }
 #ifdef EFFECT_ELEMENT_DELETE_OUT_OF_LINE

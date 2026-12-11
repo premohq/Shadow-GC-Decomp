@@ -3,6 +3,7 @@ set(PC_COMPILING_UNITS
     src/CRI/axrna.c
     src/CRI/axrna_err.c
     src/CRI/cri_val.c
+    src/CRI/dct.c
     src/CRI/gcci.c
     src/CRI/mfci.c
     src/CRI/mps.c
@@ -25,6 +26,7 @@ set(PC_COMPILING_UNITS
     src/CRI/sfxz.c
     src/CRI/sud.c
     src/CRI/sfh.c
+    src/CRI/sftmr.c
     src/CRI/mwsffrm.c
     src/CRI/mwsflib.c
     src/CRI/mwsfsfx.c
@@ -34,6 +36,7 @@ set(PC_COMPILING_UNITS
     src/CRI/mwsfsvr.c
     src/CRI/mwstm.c
     src/CRI/cft.c
+    src/CRI/cftcnv.c
     src/CRI/sfd_adx.c
     src/CRI/sfd_hdr.c
     src/CRI/sfd_lib.c
@@ -50,7 +53,13 @@ set(PC_COMPILING_UNITS
     src/CRI/mpv_err.c
     src/CRI/mpv_api.c
     src/CRI/mpv_dec.c
+    src/CRI/mpv_lib.c
+    src/CRI/mpv_mc.c
     src/CRI/mpv_vlctbl.c
+    src/CRI/mpv_vlc.c
+    src/CRI/mpv_idct.c
+    src/CRI/mpv_gc.c
+    src/CRI/mpv_mc2.c
     src/CRI/adxt_init.c
     src/CRI/adxsjd.c
     src/CRI/adxb_wav.c
@@ -96,6 +105,7 @@ set(PC_COMPILING_UNITS
     src/Game/AdvCsdCache.cpp
     src/Game/AdvCsdEffect.cpp
     src/Game/AdvFolder.cpp
+    src/Game/AdvBattleMode.cpp
     src/Game/AdvBgm.cpp
     src/Game/AdvLogo.cpp
     src/Game/AdvMemoryCheck.cpp
@@ -107,12 +117,14 @@ set(PC_COMPILING_UNITS
     src/Game/AdvPadInput.cpp
     src/Game/AdvPhaseManager.cpp
     src/Game/AdvStoryLibrary.cpp
+    src/Game/AdvSelectMode.cpp
     src/Game/AdvStaffRoll.cpp
     src/Game/AdvStaffRollFont.cpp
     src/Game/AdvStaffRollMovie.cpp
     src/Game/AdvStaffRollText.cpp
     src/Game/AdvStageTable.cpp
     src/Game/AdvSynopsis.cpp
+    src/Game/AdvTitle.cpp
     src/Game/Advertise.cpp
     src/Game/ArkCannon.cpp
     src/Game/ArkLaser.cpp
@@ -138,6 +150,7 @@ set(PC_COMPILING_UNITS
     src/Game/BirdBase.cpp
     src/Game/BirdModelBase.cpp
     src/Game/BitTable.cpp
+    src/Game/BkChaos.cpp
     src/Game/BkChaosAI.cpp
     src/Game/BkGiant.cpp
     src/Game/BkGiantAI.cpp
@@ -146,6 +159,7 @@ set(PC_COMPILING_UNITS
     src/Game/BkNinjaAI.cpp
     src/Game/BkSoldier.cpp
     src/Game/BkSoldierAI.cpp
+    src/Game/BkWingLarge.cpp
     src/Game/BkWingLargeAI.cpp
     src/Game/BkWingSmall.cpp
     src/Game/BkWingSmallAI.cpp
@@ -170,8 +184,10 @@ set(PC_COMPILING_UNITS
     src/Game/Bomb.cpp
     src/Game/BombingWall.cpp
     src/Game/BombServer.cpp
+    src/Game/BoostThrowException.cpp
     src/Game/BossAfterCtrl.cpp
     src/Game/BossCallbackContainer.cpp
+    src/Game/BossCameraLamborghini.cpp
     src/Game/BossCharaColli.cpp
     src/Game/BossCtrl.cpp
     src/Game/BossCtrlUnit.cpp
@@ -188,6 +204,7 @@ set(PC_COMPILING_UNITS
     src/Game/BossSonicDesireBase.cpp
     src/Game/BossSonicDesireCounterAttack.cpp
     src/Game/BossSonicDesireDodge.cpp
+    src/Game/BossSonicDesireMove.cpp
     src/Game/BossSonicExecuter.cpp
     src/Game/BossSonicSonicTypeControl.cpp
     src/Game/BossSonicSubControlDodge.cpp
@@ -200,6 +217,7 @@ set(PC_COMPILING_UNITS
     src/Game/BreakWall.cpp
     src/Game/BreakableOrnament.cpp
     src/Game/BulletBase.cpp
+    src/Game/BulletCannon.cpp
     src/Game/BulletCannonBomb.cpp
     src/Game/BulletChaosSpear.cpp
     src/Game/BulletDummy.cpp
@@ -211,6 +229,7 @@ set(PC_COMPILING_UNITS
     src/Game/BulletRing.cpp
     src/Game/BulletSatelliteLaser.cpp
     src/Game/BulletTypeTable.cpp
+    src/Game/BulletUtil.cpp
     src/Game/Cage.cpp
     src/Game/CameraAdjust.cpp
     src/Game/CameraBlend.cpp
@@ -292,6 +311,7 @@ set(PC_COMPILING_UNITS
     src/Game/DefaultDebugListener.cpp
     src/Game/SonicUSAAngle.cpp
     src/Game/SonicUSADamping.cpp
+    src/Game/SonicUSAEuler.cpp
     src/Game/SonicUSAInterpolate.cpp
     src/Game/SonicUSARandom.cpp
     src/Game/SonicteamColor.cpp
@@ -319,7 +339,15 @@ set(PC_COMPILING_UNITS
     src/Game/csdFileSystemRW.cpp
     src/Game/csdLoader.cpp
     src/Game/csdMatrix.cpp
+    src/Game/csdmMotionPalette.cpp
+    src/Game/csdmMotionPattern.cpp
+    src/Game/csdmNode.cpp
     src/Game/csdMotionPalette.cpp
+    src/Game/csdmProject.cpp
+    src/Game/csdmScene.cpp
+    src/Game/csdmSceneList.cpp
+    src/Game/csdmSceneObserver.cpp
+    src/Game/csdmScenePlayMode.cpp
     src/Game/csdPlatform.cpp
     src/Game/csdPlatformRW.cpp
     src/Game/csdRW.cpp
@@ -333,6 +361,7 @@ set(PC_COMPILING_UNITS
     src/Game/DarkSpinEntrance.cpp
     src/Game/DashPanel.cpp
     src/Game/DashRing.cpp
+    src/Game/DebugDisp.cpp
     src/Game/DebugDispBox.cpp
     src/Game/DebugDispCapsule.cpp
     src/Game/DebugDispCylinder.cpp
@@ -343,6 +372,7 @@ set(PC_COMPILING_UNITS
     src/Game/DefenseShield.cpp
     src/Game/DefenseSystem.cpp
     src/Game/DefenseWall.cpp
+    src/Game/DeltaMorphAnimManagerTask.cpp
     src/Game/DevilDoom.cpp
     src/Game/DevilDoomModeCtrlUnit.cpp
     src/Game/DevilDoomCtrlUnit.cpp
@@ -421,6 +451,7 @@ set(PC_COMPILING_UNITS
     src/Game/EffectShimmer.cpp
     src/Game/EffectShimmerRW3.cpp
     src/Game/EffectSystem.cpp
+    src/Game/EffectSystemUSA.cpp
     src/Game/EffectTask.cpp
     src/Game/EffLocusMultiVtx.cpp
     src/Game/EggBalloon.cpp
@@ -429,6 +460,7 @@ set(PC_COMPILING_UNITS
     src/Game/EggLastMech.cpp
     src/Game/EggLastMechAIState.cpp
     src/Game/EggLastMechArea.cpp
+    src/Game/EggLastMechCamera.cpp
     src/Game/EggLastMechEffects.cpp
     src/Game/EggLastMechFeverRing.cpp
     src/Game/EggLastMechPart.cpp
@@ -442,6 +474,7 @@ set(PC_COMPILING_UNITS
     src/Game/EggMeca511.cpp
     src/Game/EggMecaModeCtrlUnit.cpp
     src/Game/EggPawn.cpp
+    src/Game/EggPawnAI.cpp
     src/Game/EggPierrot.cpp
     src/Game/EggPierrotAI.cpp
     src/Game/EggShadowAndroid.cpp
@@ -488,6 +521,7 @@ set(PC_COMPILING_UNITS
     src/Game/EnemyMission.cpp
     src/Game/EnemyModel.cpp
     src/Game/EnemyMotion.cpp
+    src/Game/EnemyMoveCommon.cpp
     src/Game/EnemyParamCommon.cpp
     src/Game/EnemyPath.cpp
     src/Game/EnemyRender.cpp
@@ -495,6 +529,7 @@ set(PC_COMPILING_UNITS
     src/Game/EnemyStatusCommon.cpp
     src/Game/EnemyTarget.cpp
     src/Game/EnemyTypeData.cpp
+    src/Game/EnemyVacuumBullet.cpp
     src/Game/EnemyVacuumObject.cpp
     src/Game/EnemyWalker.cpp
     src/Game/EnemyWeapon.cpp
@@ -513,6 +548,7 @@ set(PC_COMPILING_UNITS
     src/Game/FireRing.cpp
     src/Game/FlashbackAction.cpp
     src/Game/FlashbackQueue.cpp
+    src/Game/FleetHolder.cpp
     src/Game/FlyTypeBehaviorFactory.cpp
     src/Game/FlyTypeControlFactory.cpp
     src/Game/FlyTypeExecuter.cpp
@@ -568,6 +604,7 @@ set(PC_COMPILING_UNITS
     src/Game/GunBattery.cpp
     src/Game/GunBeetle.cpp
     src/Game/GunBeetleAI.cpp
+    src/Game/GunBigfoot.cpp
     src/Game/GunBigfootAI.cpp
     src/Game/GunBuilding.cpp
     src/Game/GunLift.cpp
@@ -588,6 +625,7 @@ set(PC_COMPILING_UNITS
     src/Game/HintRing.cpp
     src/Game/IHeap.cpp
     src/Game/InitAction.cpp
+    src/Game/ItemIconManagerTask.cpp
     src/Game/JumpBoard.cpp
     src/Game/KeyCounter.cpp
     src/Game/LandManager.cpp
@@ -631,6 +669,7 @@ set(PC_COMPILING_UNITS
     src/Game/NpcControlFlyType.cpp
     src/Game/NpcControlNoControl.cpp
     src/Game/NpcControlRestartFollow.cpp
+    src/Game/NpcControlSonicType.cpp
     src/Game/NpcDoomsEye.cpp
     src/Game/NpcDoomsEyeMotion.cpp
     src/Game/NpcEggMonitor.cpp
@@ -671,6 +710,7 @@ set(PC_COMPILING_UNITS
     src/Game/PJSCameraTargetInfo.cpp
     src/Game/PadButtons.cpp
     src/Game/Parachute.cpp
+    src/Game/PathCtrl.cpp
     src/Game/PathData.cpp
     src/Game/PauseAction.cpp
     src/Game/PjsEventActionFade.cpp
@@ -679,21 +719,27 @@ set(PC_COMPILING_UNITS
     src/Game/PjsEventFolder.cpp
     src/Game/PlayAction.cpp
     src/Game/Player.cpp
+    src/Game/PlayerActingInput.cpp
     src/Game/PlayerAttack.cpp
     src/Game/PlayerBarrier.cpp
     src/Game/PlayerBarrierHeatEffect.cpp
     src/Game/PlayerBarrierMagnetEffect.cpp
+    src/Game/PlayerBase.cpp
+    src/Game/PlayerBehaviorAirAttack.cpp
     src/Game/PlayerBehaviorChaosBlast.cpp
     src/Game/PlayerBehaviorChaosControl.cpp
+    src/Game/PlayerBehaviorDamage.cpp
     src/Game/PlayerBehaviorDarkSpin.cpp
     src/Game/PlayerBehaviorDead.cpp
     src/Game/PlayerBehaviorDriveVehicle.cpp
+    src/Game/PlayerBehaviorEdgeHang.cpp
     src/Game/PlayerBehaviorElectricCircuit.cpp
     src/Game/PlayerBehaviorExternalControl.cpp
     src/Game/PlayerBehaviorFall.cpp
     src/Game/PlayerBehaviorFirstMeet.cpp
     src/Game/PlayerBehaviorFly.cpp
     src/Game/PlayerBehaviorGrind.cpp
+    src/Game/PlayerBehaviorGround.cpp
     src/Game/PlayerBehaviorGroundAttack.cpp
     src/Game/PlayerBehaviorHide.cpp
     src/Game/PlayerBehaviorHomingAttack.cpp
@@ -716,18 +762,21 @@ set(PC_COMPILING_UNITS
     src/Game/PlayerBehaviorTurnOver.cpp
     src/Game/PlayerBehaviorWallHang.cpp
     src/Game/PlayerBehaviorWallJump.cpp
+    src/Game/PlayerBehaviorSuper.cpp
     src/Game/PlayerCharaColliImpl.cpp
     src/Game/PlayerCharaColliMove.cpp
     src/Game/PlayerCharaParam.cpp
     src/Game/PlayerCommands.cpp
     src/Game/PlayerControlApproach.cpp
     src/Game/PlayerControlBukuu.cpp
+    src/Game/PlayerControlUserInput.cpp
     src/Game/PlayerController.cpp
     src/Game/PlayerEffect.cpp
     src/Game/PlayerExecuter.cpp
     src/Game/PlayerHelpers.cpp
     src/Game/PlayerHistory.cpp
     src/Game/PlayerManageUnit.cpp
+    src/Game/PlayerMotion.cpp
     src/Game/PlayerNpcSound.cpp
     src/Game/PlayerNpcTarget.cpp
     src/Game/PlayerOption.cpp
@@ -748,6 +797,7 @@ set(PC_COMPILING_UNITS
     src/Game/PlayerShadowTarget.cpp
     src/Game/PlayerShadowWeapon.cpp
     src/Game/PlayerShadowWeaponCannon.cpp
+    src/Game/PlayerShadowWeaponGun.cpp
     src/Game/PlayerShadowWeaponLockon.cpp
     src/Game/PlayerShadowWeaponStick.cpp
     src/Game/PlayerShadowWeaponVacuum.cpp
@@ -759,6 +809,7 @@ set(PC_COMPILING_UNITS
     src/Game/PlayRecord.cpp
     src/Game/PoisonGas.cpp
     src/Game/PoleHolder.cpp
+    src/Game/PooledListPool.cpp
     src/Game/PopFooting.cpp
     src/Game/PowerDeviceCage.cpp
     src/Game/PowerDeviceNaked.cpp
@@ -800,6 +851,7 @@ set(PC_COMPILING_UNITS
     src/Game/SaveRecord.cpp
     src/Game/ScatteringRing.cpp
     src/Game/ScatteringWeapon.cpp
+    src/Game/ScoreData.cpp
     src/Game/ScreenRect.cpp
     src/Game/ScreenViewport.cpp
     src/Game/SecretDisk.cpp
@@ -808,6 +860,7 @@ set(PC_COMPILING_UNITS
     src/Game/SecurityLaser.cpp
     src/Game/SetAdapterState.cpp
     src/Game/SetCameraArea.cpp
+    src/Game/SetCameraDataManager.cpp
     src/Game/SetCharacter.cpp
     src/Game/SetCollision.cpp
     src/Game/SetControl.cpp
@@ -831,6 +884,7 @@ set(PC_COMPILING_UNITS
     src/Game/SpaceGadget.cpp
     src/Game/Spring.cpp
     src/Game/SpringPanel.cpp
+    src/Game/StageActionManager.cpp
     src/Game/StageBase.cpp
     src/Game/StageCameraHandle.cpp
     src/Game/StageCameraList.cpp
@@ -838,6 +892,7 @@ set(PC_COMPILING_UNITS
     src/Game/StageCameraModeHolder.cpp
     src/Game/StageCameraPostProcess.cpp
     src/Game/StageEventList.cpp
+    src/Game/StageInitalizeTask.cpp
     src/Game/StageManager.cpp
     src/Game/StageRecord.cpp
     src/Game/StageRouteDisplay.cpp
@@ -868,6 +923,7 @@ set(PC_COMPILING_UNITS
     src/Game/Task.cpp
     src/Game/TBGRead.cpp
     src/Game/TBlockManage.cpp
+    src/Game/TCsdSystem.cpp
     src/Game/TDestroyManager.cpp
     src/Game/TEnemySetTask.cpp
     src/Game/TestNakazawa.cpp
@@ -885,11 +941,15 @@ set(PC_COMPILING_UNITS
     src/Game/TGiRingChallenge.cpp
     src/Game/TGiScoreDisplay.cpp
     src/Game/Target.cpp
+    src/Game/TargetManageTask.cpp
     src/Game/TargetSwitch.cpp
+    src/Game/TextureUVAnimManagerTask.cpp
     src/Game/Thread.cpp
     src/Game/ThreatObjHolder.cpp
     src/Game/ThrowBomb.cpp
+    src/Game/ThrowContainer.cpp
     src/Game/ThrowObject.cpp
+    src/Game/ThrowVacuumBomb.cpp
     src/Game/TimerCountMission.cpp
     src/Game/TimerGoalMission.cpp
     src/Game/TimerMessage.cpp
@@ -900,14 +960,17 @@ set(PC_COMPILING_UNITS
     src/Game/TMovieManager.cpp
     src/Game/TObjBGM.cpp
     src/Game/TPauseManager.cpp
+    src/Game/TPjsCsd.cpp
     src/Game/Tornado.cpp
     src/Game/TornadoCollision.cpp
     src/Game/TrigerCounter.cpp
     src/Game/TryAgainAction.cpp
     src/Game/TTextureChange.cpp
     src/Game/TurnOver.cpp
+    src/Game/TVehicleBase.cpp
     src/Game/TVehicleCamera.cpp
     src/Game/TVehicleCar.cpp
+    src/Game/TVehicleCarMove.cpp
     src/Game/UnkAtomicColor_800379DC.cpp
     src/Game/UnkAttackHitList_803555CC.cpp
     src/Game/UnkAxisRotation_80049778.cpp
@@ -915,6 +978,7 @@ set(PC_COMPILING_UNITS
     src/Game/UnkClumpFade_80038120.cpp
     src/Game/UnkClumpLight_80039B94.cpp
     src/Game/UnkClumpManager_800144C8.cpp
+    src/Game/UnkCollisionQuery_80020D40.cpp
     src/Game/UnkEulerAngles_80049290.cpp
     src/Game/UnkEventCamera_80171F80.cpp
     src/Game/UnkEventCharaList_80172D4C.cpp
@@ -932,6 +996,7 @@ set(PC_COMPILING_UNITS
     src/Game/UnkMotion_8022F058.cpp
     src/Game/UnkNameTable_802DFC7C.cpp
     src/Game/UnkObject_801E29CC.cpp
+    src/Game/UnkPathManager_8001B494.cpp
     src/Game/UnkPlayerAttacker_8021C958.cpp
     src/Game/UnkRenderer_800289B0.cpp
     src/Game/UnkSaveData_800BB74C.cpp
@@ -940,6 +1005,7 @@ set(PC_COMPILING_UNITS
     src/Game/UnkSnnAnim_80048A44.cpp
     src/Game/UnkSnnFile_802289B0.cpp
     src/Game/UnkSphereSweep_800221A8.cpp
+    src/Game/UnkSphereTriangle_8002483C.cpp
     src/Game/UnkStageCallbacks_8016A9E0.cpp
     src/Game/UnkStageCallbacks_80286D4C.cpp
     src/Game/UnkStageCallbacks_80328048.cpp
@@ -954,10 +1020,12 @@ set(PC_COMPILING_UNITS
     src/Game/VehicleArrow.cpp
     src/Game/VehicleAttack.cpp
     src/Game/VehicleAirBolt.cpp
+    src/Game/VehicleAirSaucer.cpp
     src/Game/VehicleAirWing.cpp
     src/Game/VehicleAirWingCamera.cpp
     src/Game/VehicleBatteryArmy.cpp
     src/Game/VehicleBatteryBlackKiller.cpp
+    src/Game/VehicleBirdPath.cpp
     src/Game/VehicleCarResource.cpp
     src/Game/VehicleCharaColliMove.cpp
     src/Game/VehicleData.cpp
@@ -967,6 +1035,7 @@ set(PC_COMPILING_UNITS
     src/Game/VehicleGun.cpp
     src/Game/VehiclePathMove.cpp
     src/Game/VehicleSweep.cpp
+    src/Game/VehicleWalker.cpp
     src/Game/Vine.cpp
     src/Game/VibrationManagerTask.cpp
     src/Game/VibrationManagerUnit.cpp
@@ -978,6 +1047,7 @@ set(PC_COMPILING_UNITS
     src/Game/WalkerModel.cpp
     src/Game/WarpHole.cpp
     src/Game/WatchCamera.cpp
+    src/Game/WeaponAirBolt.cpp
     src/Game/WeaponAntiAircraftRifle.cpp
     src/Game/WeaponAntiTankMissile.cpp
     src/Game/WeaponAutoRifle.cpp
@@ -1038,10 +1108,12 @@ set(PC_COMPILING_UNITS
     src/RenderWare/RxHeap.c
     src/RenderWare/RxRenderStateVector.c
     src/RenderWare/RxKeySort.c
+    src/RenderWare/RwIm3DGameCubePipes.c
     src/RenderWare/RpMatFX.c
     src/RenderWare/RpMatFXGameCube.c
     src/RenderWare/RpMultiTextureGameCubeEffect.c
     src/RenderWare/RpMultiTextureGameCubeRender.c
+    src/RenderWare/RpMultiTextureGameCube.c
     src/RenderWare/RpMultiTexture.c
     src/RenderWare/Rt2dDevice.c
     src/RenderWare/Rt2dPath.c
@@ -1075,12 +1147,14 @@ set(PC_COMPILING_UNITS
     src/RenderWare/RpAtomicGameCube.c
     src/RenderWare/RpWorldSectorGameCube.c
     src/RenderWare/RpLightGameCube.c
+    src/RenderWare/RpInterpolatorGameCube.c
     src/RenderWare/RpNativeDataGameCube.c
     src/RenderWare/RpMaterialGameCube.c
     src/RenderWare/RpGameCubeVertex.c
     src/RenderWare/RpCollision.c
     src/RenderWare/RpDMorphGeometry.c
     src/RenderWare/RpDMorph.c
+    src/RenderWare/RpDMorphGameCube.c
     src/RenderWare/RpHAnim.c
     src/RenderWare/RpPTank.c
     src/RenderWare/RwStreamIo.c
@@ -1106,19 +1180,25 @@ set(PC_COMPILING_UNITS
     src/RenderWare/RwObjectHasFrame.c
     src/RenderWare/RwPaletteQuantize.c
     src/RenderWare/RpPTankGameCube.c
+    src/RenderWare/RpPTankGameCubeRender.c
     src/RenderWare/RpSkin.c
+    src/RenderWare/RpSkinGameCube.c
     src/RenderWare/RpUserData.c
     src/RenderWare/RpUVAnimKeyFrame.c
     src/RenderWare/RpUVAnimParam.c
     src/RenderWare/RpUVAnim.c
     src/RenderWare/RpWorldStream.c
     src/RenderWare/RpClump.c
+    src/RenderWare/RwGameCubeIm2D.c
     src/RenderWare/RwGameCubeRasterConvert.c
+    src/RenderWare/RwGameCubeDevice.c
     src/RenderWare/RwGameCubeRaster.c
     src/RenderWare/RwGameCubeRenderState.c
+    src/RenderWare/RwGameCubeRasterRender.c
     src/RenderWare/RwGameCubeNativeTexture.c
     src/RenderWare/RwGameCubeTexture.c
     src/RenderWare/RwGameCubeDrawSync.c
     src/RenderWare/RwGameCubeIm3D.c
+    src/RenderWare/RwPowerPipe.c
     src/RenderWare/RxDependencyChase.c
 )

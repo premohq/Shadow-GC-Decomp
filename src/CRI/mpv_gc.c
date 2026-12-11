@@ -11,6 +11,7 @@
  * scale 63) for the paired-single routines.  The quantisation registers are special registers C
  * cannot reach, so they are written from an asm statement, as the SDK's own headers do. */
 void fn_803DF9A8(void) {
+#ifndef TARGET_PC
     asm {
         li r0, 4
         oris r0, r0, 4
@@ -22,6 +23,7 @@ void fn_803DF9A8(void) {
         oris r0, r0, 0x3F07
         mtspr GQR5, r0
     }
+#endif
 }
 
 /* Called after a picture is decoded; nothing to do on the GameCube. */

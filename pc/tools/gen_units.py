@@ -4,7 +4,7 @@
 Reads the library blocks of configure.py (without running it) and writes pc/cmake/units.cmake,
 one CMake list per library. The PC port compiles the game's own code (Game, CRI, RenderWare) and
 replaces the GameCube system libraries (Metrowerks runtime, MSL C, the Dolphin SDK, TRK) with host
-code in pc/platform, so those are listed apart in PC_REPLACED_UNITS and not built.
+code in pc/src, so those are listed apart in PC_REPLACED_UNITS and not built.
 
 Run from the repository root:  python pc/tools/gen_units.py
 """
@@ -73,7 +73,7 @@ def main() -> int:
         out.extend(f"    src/{p}" for p in paths)
         out.append(")")
         out.append("")
-    out.append("# GameCube system code the port replaces with pc/platform (not built).")
+    out.append("# GameCube system code the port replaces with pc/src (not built).")
     out.append("set(PC_REPLACED_UNITS")
     out.extend(f"    src/{p}" for p in replaced)
     out.append(")")

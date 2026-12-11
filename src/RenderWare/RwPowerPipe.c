@@ -93,6 +93,12 @@ typedef void (*RwDlNodeTerm)(RwDlNodeDefinition *nodeDef);
 typedef void (*RwDlPipelineNodeTerm)(RwDlPipelineNode *node);
 
 /* Variable arguments (the PowerPC EABI's, as the toolchain's stdarg.h has them). */
+#ifdef TARGET_PC
+#include <stdarg.h>
+typedef va_list RwDlVaList;
+#define RW_VA_START(ap, last) va_start(ap, last)
+#define RW_VA_ARG(ap, type) va_arg(ap, type)
+#else
 typedef struct RwDlVaList {
     char gpr;
     char fpr;
@@ -103,6 +109,7 @@ typedef struct RwDlVaList {
 void *__va_arg(void *list, int type);
 #define RW_VA_START(ap, last) ((void)last, __builtin_va_info(&ap))
 #define RW_VA_ARG(ap, type) (*((type *)__va_arg(ap, _var_arg_typeof(type))))
+#endif
 
 /* .sbss (defined in reverse: MWCC lays them out from the last definition). */
 void *lbl_805F169C;                /* the global RxHeap */

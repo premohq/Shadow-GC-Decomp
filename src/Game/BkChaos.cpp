@@ -553,7 +553,7 @@ Fn8040CopyVector3 BkChibiChaos::fn_802B1D20() {
 
 // fn_802B1C94: scatter
 void BkChibiChaos::fn_802B1C94() {
-    fn_800091D0(&m_info->m_position, &reinterpret_cast<const Vec3f &>(fn_802B1D20()));
+    fn_800091D0(&m_info->m_position, &PC_REINTERPRET_REF(const Vec3f &, fn_802B1D20()));
     UnkVec2f_8000A9E8 angles = fn_8040F760(&(m_info->m_position - *fn_80198BD8(m_owner)));
     m_info->m_rotation.x = angles.x;
     m_info->m_rotation.y = angles.y;
@@ -692,8 +692,8 @@ void BkChibiChaos::fn_802B14A4(float dt) {
             fn_802CD5F0(m_render.get());
             m_owner->m_combined--;
             fn_800091D0(&m_info->m_position,
-                        &reinterpret_cast<const Vec3f &>(m_owner->fn_802AF888()));
-            fn_800091D0(&m_offset, &reinterpret_cast<const Vec3f &>(fn_802B1D20()));
+                        &PC_REINTERPRET_REF(const Vec3f &, m_owner->fn_802AF888()));
+            fn_800091D0(&m_offset, &PC_REINTERPRET_REF(const Vec3f &, fn_802B1D20()));
             m_state = 2;
             break;
         }

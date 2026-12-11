@@ -53,6 +53,12 @@ void fn_803DFA6C(void) {
 }
 
 /* Luma, half a pixel both ways: each output byte is the rounded mean of four neighbours. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DFAF8(MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803DFAF8(MpvMcArgs *a) {
     nofralloc
     stwu     r1, -0x40(r1)
@@ -197,8 +203,15 @@ L_803DFD10:
     addi     r1, r1, 0x40
     blr
 }
+#endif
 
 /* Luma, half a pixel horizontally (by the source's alignment). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DFD24(MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803DFD24(MpvMcArgs *a) {
     nofralloc
     stwu     r1, -0x40(r1)
@@ -500,8 +513,15 @@ L_803E0188:
     addi     r1, r1, 0x40
     blr
 }
+#endif
 
 /* Luma, half a pixel vertically: the rounded mean of src and src2 (by the alignment). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803E0194(MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803E0194(MpvMcArgs *a) {
     nofralloc
     stwu     r1, -0x50(r1)
@@ -823,9 +843,16 @@ L_803E0648:
     addi     r1, r1, 0x50
     blr
 }
+#endif
 
 /* Luma, full pixel: copies the 16x16 block, by the alignment (doubles, words, halfwords or
  * shifted words). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803E0654(register MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 void fn_803E0654(register MpvMcArgs *a) {
     register u8 *s;
     register u32 c0_r0, c0_r3, c0_r4;
@@ -1186,3 +1213,4 @@ void fn_803E0654(register MpvMcArgs *a) {
         break;
     }
 }
+#endif

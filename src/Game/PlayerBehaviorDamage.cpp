@@ -137,7 +137,7 @@ void Damage::vf_0x10(int prevId, const InitializeArgs &args) {
     if (!(damage.m_direction.x * damage.m_direction.x + damage.m_direction.y * damage.m_direction.y +
               damage.m_direction.z * damage.m_direction.z <
           0.0001f)) {
-        fn_80093BA0(&m_player, &(Vec3f &)fn_80016284(&damage.m_direction), 1.0f);
+        fn_80093BA0(&m_player, &PC_REF_CAST(Vec3f &, fn_80016284(&damage.m_direction)), 1.0f);
     }
     if (fn_8006CD78(m_player.get()->m_stateBits, 0x25)) {
         m_player.get()->m_motion->vf_0x10(0x2D, 5.0f);

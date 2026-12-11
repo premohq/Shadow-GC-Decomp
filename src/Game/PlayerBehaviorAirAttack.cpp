@@ -204,7 +204,7 @@ void AirAttack::vf_0x1C(float dt) {
  * otherwise (behaviour inferred). */
 void AirAttack::fn_8007A5B8(float dt) {
     if (fn_8006CD78(m_player.get()->m_stateBits, 0x3C)) {
-        fn_80093BA0(&m_player, &(Vec3f &)fn_80093FC0(&m_player), 2.0f * dt);
+        fn_80093BA0(&m_player, &PC_REF_CAST(Vec3f &, fn_80093FC0(&m_player)), 2.0f * dt);
     } else {
         fn_80093AF8(&m_player, 2.0f * dt);
     }

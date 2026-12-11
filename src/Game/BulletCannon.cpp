@@ -243,7 +243,7 @@ static BulletPosition fn_800538D4(const UnkShotInfo_80051D10 &info, float speed)
     Vec3f velocity;
     AssignVector(velocity, fn_8040CDA8(fn_8040CEE8((const Vec3f &)info.m_direction), speed));
     return BulletPosition((const Vec3f &)info.m_position, velocity,
-                          (const Vec3f &)UnkRotation_801910D4(fn_8040F760(fn_80016284((const Vec3f &)info.m_direction))));
+                          PC_REF_CAST(const Vec3f &, UnkRotation_801910D4(fn_8040F760(fn_80016284((const Vec3f &)info.m_direction)))));
 }
 
 namespace Weapon {
@@ -266,7 +266,7 @@ static BulletPosition fn_80053748(const BulletPosition &state, float dt) {
                                                          fn_8040CDA8(fn_8040CDA8(fn_8040CDA8(gravity, 0.5f), dt), dt)));
     Vec3f direction;
     fn_800091EC(&direction, &(const Vec3f &)fn_8040CDD0(state.m_direction, fn_8040CDA8(gravity, dt)));
-    return BulletPosition(position, direction, (const Vec3f &)UnkRotation_801910D4(fn_8040F760(fn_80016284(direction))));
+    return BulletPosition(position, direction, PC_REF_CAST(const Vec3f &, UnkRotation_801910D4(fn_8040F760(fn_80016284(direction)))));
 }
 
 namespace Weapon {

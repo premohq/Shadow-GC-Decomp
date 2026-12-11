@@ -508,13 +508,13 @@ void NpcSonicType::fn_8006F494(float dt) {
         int kind = 0;
         if (target->m_flags & 0x18) {
             float distance =
-                fn_8040D180(&(const Vec3f &)target->vf_0x08(&m_npc->m_position), &m_npc->m_position);
+                fn_8040D180(&PC_REF_CAST(const Vec3f &, target->vf_0x08(&m_npc->m_position)), &m_npc->m_position);
             if (distance < 2500.0f) {
                 kind = 2;
             }
         } else if (target->m_flags & 0x600000) {
             float distance =
-                fn_8040D180(&(const Vec3f &)target->vf_0x08(&m_npc->m_position), &m_npc->m_position);
+                fn_8040D180(&PC_REF_CAST(const Vec3f &, target->vf_0x08(&m_npc->m_position)), &m_npc->m_position);
             if (distance < target->m_radius * target->m_radius) {
                 kind = 2;
             }
@@ -522,7 +522,7 @@ void NpcSonicType::fn_8006F494(float dt) {
             if (Fields(m_npc.get())->m_kind != 9 && fn_8006F754()->field_0xC &&
                 fn_8020D2A8(fn_80073A08(m_npc.get())) != 1) {
                 float distance =
-                    fn_8040D180(&(const Vec3f &)target->vf_0x08(&m_npc->m_position), &m_npc->m_position);
+                    fn_8040D180(&PC_REF_CAST(const Vec3f &, target->vf_0x08(&m_npc->m_position)), &m_npc->m_position);
                 if (distance < 10000.0f) {
                     kind = 1;
                     fn_80014E1C(&m_flags, 2);
@@ -592,7 +592,7 @@ void NpcSonicType::fn_8006F238(float dt) {
 
 void NpcSonicType::fn_8006EEF0() {
     if (fn_801E7094(&m_target)) {
-        fn_800091D0(&m_destination, &(const Vec3f &)m_target.lock()->vf_0x08(&m_npc->m_position));
+        fn_800091D0(&m_destination, &PC_REF_CAST(const Vec3f &, m_target.lock()->vf_0x08(&m_npc->m_position)));
         return;
     }
     if (fn_80073708(m_npc.get())) {

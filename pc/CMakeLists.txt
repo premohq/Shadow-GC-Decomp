@@ -1,4 +1,16 @@
 # Shadow the Hedgehog PC port. Build with pc/build.ps1 (it sets up the 32-bit clang-cl toolchain).
+#
+# Layout (ROADMAP.md, "Framework"): one library per module, named port_<module>.
+#   include/port/   prelude.h, force-included in every decomp unit and SDK module
+#   src/app         the program: entry point, settings, startup
+#   src/audio       AX, AI, DSP, AXFX, MIX; CRI audio and movies                 (to come)
+#   src/disc        the disc image and the SDK's DVD functions
+#   src/gfx         the GPU device the RenderWare driver draws with             (to come)
+#   src/input       PAD, SI: gamepads, keyboard, bindings, rumble                (to come)
+#   src/platform    OS, VI, MTX, the MSL and C++ runtimes, logging
+#   src/rw          the PC RenderWare driver                                     (to come)
+#   src/save        CARD: the save file                                          (to come)
+#   src/skeleton    the frame loop around the game                               (to come)
 cmake_minimum_required(VERSION 3.25)
 
 set(CMAKE_C_COMPILER_TARGET i686-pc-windows-msvc)
@@ -8,13 +20,16 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 project(ShadowPC LANGUAGES C CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "The PC port is 32-bit for now (see pc/include/pc/compat.h). Build with pc/build.ps1.")
+    message(FATAL_ERROR "The PC port is 32-bit for now (see pc/include/port/prelude.h). Build with pc/build.ps1.")
 endif()
 
 get_filename_component(SHADOW_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(PORT_PRELUDE ${CMAKE_CURRENT_SOURCE_DIR}/include/port/prelude.h)
 
 # ---- Third-party ------------------------------------------------------------------------------
 
@@ -74,24 +89,13 @@ if(PC_COMPILING_UNITS)
     set_target_properties(shadow_game PROPERTIES CXX_STANDARD 14 C_STANDARD 90 C_EXTENSIONS ON)
 endif()
 
-# ---- The PC executable ------------------------------------------------------------------------
+# ---- The port's modules ----------------------------------------------------------------------
 
-# The Dolphin SDK replacements. They use the decomp's SDK headers (include/dolphin) for the
-# structure layouts the game shares with them, with the host's C++ library.
-add_library(pc_platform STATIC
-    platform/disc.cpp
-    platform/dvd.cpp)
-target_include_directories(pc_platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} PRIVATE ${SHADOW_ROOT}/include)
-target_compile_options(pc_platform PRIVATE /FI${CMAKE_CURRENT_SOURCE_DIR}/include/pc/compat.h)
-target_compile_definitions(pc_platform PRIVATE _CRT_SECURE_NO_WARNINGS)
+# What every module shares: its headers by module path ("disc/dvd.h").
+add_library(port_common INTERFACE)
+target_include_directories(port_common INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include)
+# Frame pointers, so crash reports (src/platform/crash.cpp) can walk the stack.
+target_compile_options(port_common INTERFACE /Oy-)
+target_compile_definitions(port_common INTERFACE _CRT_SECURE_NO_WARNINGS)
 
-add_executable(ShadowPC WIN32
-    host/main.cpp
-    host/config.cpp)
-target_include_directories(ShadowPC PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/host)
-target_compile_definitions(ShadowPC PRIVATE
-    PC_UNITS_TOTAL=${PC_UNITS_TOTAL}
-    PC_UNITS_COMPILING=${PC_UNITS_COMPILING}
-    _CRT_SECURE_NO_WARNINGS)
-target_link_libraries(ShadowPC PRIVATE pc_platform SDL3::SDL3-static)
-set_target_properties(ShadowPC PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+add_subdirectory(src)

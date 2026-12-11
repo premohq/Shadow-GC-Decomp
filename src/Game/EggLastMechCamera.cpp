@@ -65,8 +65,11 @@ float fn_8005AE20(float value);
 UnkVec2f_8000A9E8 fn_80272E70(float x, float y);
 
 /* Task helpers (see Gadget.h). */
+#ifndef TARGET_PC
+/* (PC: Gadget.h's declarations, which a host compiler does not let these differ from.) */
 Task *fn_8001C4F8(void);
 Task *fn_801EB304(Task *root, int layer);
+#endif
 }
 
 /* CameraTask (class name from RTTI; vtable at 0x8055BE5C): updates its camera each frame. */

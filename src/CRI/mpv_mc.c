@@ -20,6 +20,12 @@
 #include "CRI/c4.h"
 
 /* Chroma, half a pixel both ways: each output byte is the rounded mean of four neighbours. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DA83C(register MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 void fn_803DA83C(register MpvMcArgs *a) {
     register u32 *d;
     register s32 stride;
@@ -101,10 +107,17 @@ void fn_803DA83C(register MpvMcArgs *a) {
         }
     }
 }
+#endif
 
 /* Half a pixel horizontally: the rounded mean of each byte and its right neighbour, four bytes
  * per word ((a & b) + ((a ^ b) & 0x01010101) + (((a ^ b) & 0xFEFEFEFE) >> 1)), by the
  * source's alignment (lwbrx fetches the high byte at an offset of 3). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DA96C(register MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 void fn_803DA96C(register MpvMcArgs *a) {
     register u32 *d;
     register u8 *s;
@@ -362,9 +375,16 @@ void fn_803DA96C(register MpvMcArgs *a) {
         break;
     }
 }
+#endif
 
 /* Half a pixel vertically: the rounded mean of the two source rows (src and src2), by the
  * alignment.  Hand-written assembly: see the file comment (the mr r28,r31 of the unaligned paths). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DAD58(MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803DAD58(MpvMcArgs *a) {
     nofralloc
     stwu     r1, -0x20(r1)
@@ -582,8 +602,15 @@ L_803DB070:
     addi     r1, r1, 0x20
     blr
 }
+#endif
 
 /* Full pixel: copies the 8x8 block, by the alignment (doubles, words, halfwords or shifted words). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803DB088(register MpvMcArgs *a) {
+    PC_NOT_PORTED();
+}
+#else
 void fn_803DB088(register MpvMcArgs *a) {
     register u8 *s;
     register u32 c0_r0, c0_r3, c0_r8;
@@ -884,3 +911,4 @@ void fn_803DB088(register MpvMcArgs *a) {
         break;
     }
 }
+#endif

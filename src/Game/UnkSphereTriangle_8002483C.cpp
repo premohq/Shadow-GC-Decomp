@@ -146,10 +146,10 @@ float fn_80024968(const Vec3f *point, const Vec3f *segment, Vec3f *nearest);
 }
 
 namespace ret {
-extern "C" Vec3f fn_8040CDA8(const Vec3f *v, float scale);
-extern "C" Vec3f fn_8040CD74(const Vec3f *a, const Vec3f *b);
-extern "C" Vec3f fn_8040CDD0(const Vec3f *a, const Vec3f *b);
-extern "C" Vec3f fn_8040CFB8(const Vec3f *a, const Vec3f *b);
+ALIAS_EXTERN_C Vec3f fn_8040CDA8(const Vec3f *v, float scale) ALIAS_OF(fn_8040CDA8);
+ALIAS_EXTERN_C Vec3f fn_8040CD74(const Vec3f *a, const Vec3f *b) ALIAS_OF(fn_8040CD74);
+ALIAS_EXTERN_C Vec3f fn_8040CDD0(const Vec3f *a, const Vec3f *b) ALIAS_OF(fn_8040CDD0);
+ALIAS_EXTERN_C Vec3f fn_8040CFB8(const Vec3f *a, const Vec3f *b) ALIAS_OF(fn_8040CFB8);
 } // namespace ret
 
 /* A vector copied and assigned through the out-of-line copy constructor and assignment. */

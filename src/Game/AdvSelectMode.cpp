@@ -125,7 +125,7 @@ class UnkManager_801E5E00;
 extern RCPtr<Chao::CSD::CTexList> lbl_805EE110;
 
 extern "C" {
-void *memset(void *dst, int value, unsigned long count);
+void *memset(void *dst, int value, mw_size_t count);
 /* The project's texture list (behaviour inferred; see Game/AdvOption.cpp). */
 RCPtr<Chao::CSD::CTexList> fn_8036C628(void *project);
 

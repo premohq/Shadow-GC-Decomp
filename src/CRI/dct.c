@@ -191,6 +191,12 @@ const double lbl_80518218[8] = {
  * single code throughout, f1-f6 kept live across the whole routine and used beside f0 and f7 in
  * the DC path, the column pass leaving its loop by a branch into the block loop; it saves its own
  * f31 and r31. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_803D2C0C(u8 *blk, s32 cbp) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_803D2C0C(u8 *blk, s32 cbp) {
     nofralloc
     stwu     r1, -0x30(r1)
@@ -427,6 +433,7 @@ L_803D2F6C:
     addi     r1, r1, 0x30
     blr      
 }
+#endif
 
 /* Puts each coefficient index of a scan table into the IDCT's order. */
 void fn_803D2F94(const s8 *src, u8 *dst) {
@@ -448,11 +455,13 @@ void fn_803D30A8(void *blk) {
 /* GQR7: s16 with scale 0 both ways, for the IDCT's stores.  The quantisation registers are
  * special registers C cannot reach, so it is an asm statement. */
 void fn_803D30CC(void) {
+#ifndef TARGET_PC
     asm {
         li r0, 7
         oris r0, r0, 7
         mtspr GQR7, r0
     }
+#endif
 }
 
 /* Builds the table of basis blocks: block k is the inverse transform of a unit coefficient k

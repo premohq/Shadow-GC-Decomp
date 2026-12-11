@@ -76,7 +76,10 @@ void fn_801D9C0C(boost::shared_ptr<CharCommandUnit> unit, CharCommand *command);
 const char *fn_801B4B34(int kind);
 
 /* The zero vector (see Game/GunLift.cpp). */
+#ifndef TARGET_PC
+/* (PC: declared in Game/MathTypes.h; a host compiler does not let the linkage differ.) */
 extern const Vec3f lbl_805E07A0;
+#endif
 }
 
 /* A vector returned through the out-of-line copy constructor (fn_800091EC; as in

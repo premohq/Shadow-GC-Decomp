@@ -366,7 +366,11 @@ s32 fn_80444A2C(R1Atomic *atomic, R1GxInstance *instance, R1ResEntry **repEntry,
 /* GQR6 is a special register C cannot reach: set it with a short asm statement, as
  * RpInterpolatorGameCube.c's SetGQR6 does. Here it is a macro: as an inline function its
  * definition and expansions would use up front-end numbers that retail's count does not have. */
+#ifdef TARGET_PC
+#define SetGQR6(v) ((void)(v)) /* (PC: no quantisation registers; the C code converts values itself.) */
+#else
 #define SetGQR6(v) { register u32 gq_ = (v); asm { mtspr GQR6, gq_ } }
+#endif
 
 /* A quantised stream's format from the vertex descriptor (lbl_805F1520 in RpGeometry): the GQR
  * value (the GX type and fraction bits for both the load and the store half) through gqr, and
@@ -707,6 +711,13 @@ void *fn_80445934(u32 *object, u32 argument) {
  * table with lbzu and compare in cr2, and count with bdnz encoded with a condition field (bc 16,1)
  * that no compiler emits.
  * fn_804459C0: dst = source + delta * *weight over the runs, the first target. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_804459C0(void *dst, void *source, float *deltas, float *weight, u32 *runs,
+                     u32 componentSize, u32 scale) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_804459C0(void *dst, void *source, float *deltas, float *weight, u32 *runs,
                      u32 componentSize, u32 scale) {
     nofralloc
@@ -792,8 +803,16 @@ L_80445AD8:
     bgt- L_804459E4
     blr
 }
+#endif
 
 /* fn_80445AE8: dst += delta * *weight over the runs, every later target. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80445AE8(void *dst, void *source, float *deltas, float *weight, u32 *runs,
+                     u32 componentSize, u32 scale) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80445AE8(void *dst, void *source, float *deltas, float *weight, u32 *runs,
                      u32 componentSize, u32 scale) {
     nofralloc
@@ -874,8 +893,15 @@ L_80445BF0:
     bgt L_80445B0C
     blr
 }
+#endif
 
 /* fn_80445C00: copies count source vertices into the stream unchanged (no target applies). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_80445C00(void *dst, void *source, u32 componentSize, u32 scale, u32 count) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_80445C00(void *dst, void *source, u32 componentSize, u32 scale, u32 count) {
     nofralloc
     cmpwi r7, 0
@@ -894,6 +920,7 @@ L_80445C18:
     bc 16, 1, L_80445C18
     blr
 }
+#endif
 
 u32 fn_80445C38(void *object) {
     void *result = fn_8046335C(0x122, object, (R1Callback)fn_80445934,

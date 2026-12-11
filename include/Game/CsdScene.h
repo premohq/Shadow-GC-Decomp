@@ -260,6 +260,18 @@ class CScene;
 class CNode;
 class UnkCProject_8003E808;
 
+#ifdef TARGET_PC
+/* (PC: the specializations below have to come before the observer class instantiates the
+ * templates; MWCC accepts them after it.) */
+class UnkCSceneObserver_80365018;
+template <>
+UnkCSubject_803652BC<CScene, UnkCSceneObserver_80365018>::~UnkCSubject_803652BC();
+template <>
+UnkCObserver_80365054<CScene>::~UnkCObserver_80365054();
+template <>
+void UnkCObserver_80365054<CScene>::fn_80367A70(CScene *subject);
+#endif
+
 /* What observes a scene: told before and after it updates and draws, and when its motion reaches
  * its end or its start. */
 class UnkCSceneObserver_80365018 : public UnkCObserver_80365054<CScene>, public CBase {
@@ -281,12 +293,14 @@ class UnkCSceneObserver_80365018 : public UnkCObserver_80365054<CScene>, public 
 };
 
 /* The scene's subject and observer base (Game/csdmScene.cpp defines these). */
+#ifndef TARGET_PC
 template <>
 UnkCSubject_803652BC<CScene, UnkCSceneObserver_80365018>::~UnkCSubject_803652BC();
 template <>
 UnkCObserver_80365054<CScene>::~UnkCObserver_80365054();
 template <>
 void UnkCObserver_80365054<CScene>::fn_80367A70(CScene *subject);
+#endif
 
 /* What a scene does when its motion reaches its end or its start (0 stops, 1 loops, 2 reverses,
  * 3 tells the project). */

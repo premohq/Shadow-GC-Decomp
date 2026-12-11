@@ -78,7 +78,7 @@ template <> class __list_imp<void *> {
 
 /* The list's first position, as list<void *>'s iterator (the same function as fn_8001B6B0). */
 namespace DebugDispListBegin {
-extern "C" std::__list_iterator<void *> fn_8001B6B0(UnkPtrList_8001B5B8 *list);
+ALIAS_EXTERN_C std::__list_iterator<void *> fn_8001B6B0(UnkPtrList_8001B5B8 *list) ALIAS_OF(fn_8001B6B0);
 }
 
 /* The render layers DebugDisp draws in (see Game/Render.h; meanings unknown). */

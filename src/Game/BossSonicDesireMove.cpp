@@ -189,7 +189,7 @@ void Move::fn_80338818() {
         Vec3f center;
         if (fn_80338DF8(player, target, 90.0f * (lbl_805FAD38 / 180.0f)) &&
             fn_80338DAC(player, target) < m_work->m_params->m_keepDistance) {
-            fn_800091D0(&m_work->m_destination, &(const Vec3f &)fn_80338D38(player, Vec3f(0.0f, 0.0f, -50.0f)));
+            fn_800091D0(&m_work->m_destination, &PC_REF_CAST(const Vec3f &, fn_80338D38(player, Vec3f(0.0f, 0.0f, -50.0f))));
         } else {
             int count = 0;
             fn_800091D0(&center, &(const Vec3f &)fn_8040CDA8(&(const Vec3f &)fn_8040CDD0(&player->m_position, &target->m_position), 0.5f));
@@ -202,7 +202,7 @@ void Move::fn_80338818() {
             fn_800091D0(&points[count++], &(const Vec3f &)fn_8040CDD0(&center, &AS_VEC(side)));
             fn_800091D0(&points[count++], &(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(&center, &AS_VEC(side)));
             BossSonicWork *work = m_work.get();
-            fn_800091D0(&work->m_destination, &(const Vec3f &)fn_80338C74(npc, points, count));
+            fn_800091D0(&work->m_destination, &PC_REF_CAST(const Vec3f &, fn_80338C74(npc, points, count)));
         }
     }
 }
@@ -217,7 +217,7 @@ void Move::fn_80338560() {
         Vec3f behind;
         Vec3f side;
         int count = 0;
-        fn_800091D0(&behind, &(const Vec3f &)fn_80338D38(player, Vec3f(0.0f, 0.0f, -50.0f)));
+        fn_800091D0(&behind, &PC_REF_CAST(const Vec3f &, fn_80338D38(player, Vec3f(0.0f, 0.0f, -50.0f))));
         fn_800091D0(&side, &(const Vec3f &)Vec3f(0.0f, 0.0f, -1.0f));
         fn_800091D0(&side, &(const Vec3f &)fn_8040D0AC(&side, player->m_rotation.y));
         UnkCopyVector3_800091EC right;
@@ -231,7 +231,7 @@ void Move::fn_80338560() {
                                                     &(const Vec3f &)ScaleVector(fn_8040CEE8(&(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(&npc->m_position, &target->m_position)), 10.0f)));
         }
         BossSonicWork *work = m_work.get();
-        fn_800091D0(&work->m_destination, &(const Vec3f &)fn_80338C74(npc, points, count));
+        fn_800091D0(&work->m_destination, &PC_REF_CAST(const Vec3f &, fn_80338C74(npc, points, count)));
     }
 }
 

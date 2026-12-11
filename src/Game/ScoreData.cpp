@@ -11,7 +11,7 @@
 #include <dolphin/types.h>
 #include "size_assert.h"
 
-extern "C" void *memset(void *dst, int value, unsigned long count);
+extern "C" void *memset(void *dst, int value, mw_size_t count);
 
 /* ScoreCommand (command type 0x1C) is declared in Game/CharCommand.h. */
 

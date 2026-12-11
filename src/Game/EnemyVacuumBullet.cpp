@@ -90,13 +90,13 @@ void TEnemyVacuumBullet::Tick(float dt) {
     }
     m_rotation.x = fn_8040E99C(m_rotation.x + dt * fn_8028CFBC());
     m_rotation.z = fn_8040E99C(m_rotation.z + dt * lbl_805EFEE8);
-    fn_802CD728(m_render.get(), &(const Vec3f &)fn_8027CE48(), &m_rotation);
+    fn_802CD728(m_render.get(), &PC_REF_CAST(const Vec3f &, fn_8027CE48()), &m_rotation);
     fn_802CD824(m_render.get(), dt);
     fn_802CD7E8(m_render.get());
 }
 
 void TEnemyVacuumBullet::vf_0x14() {
-    fn_801D2AFC(0, &(const Vec3f &)fn_8027CE48(), &lbl_805E07A0, 0x2D4, 0);
+    fn_801D2AFC(0, &PC_REF_CAST(const Vec3f &, fn_8027CE48()), &lbl_805E07A0, 0x2D4, 0);
 }
 
 } // namespace

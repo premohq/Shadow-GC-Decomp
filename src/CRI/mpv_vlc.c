@@ -254,6 +254,11 @@ void fn_803DE34C(u8 *work) {
 /* The decoder's own check at MPV_Init: always 0.  Hand-written assembly: an unconditional branch
  * over a dead blr, which GC/2.7 never leaves at any optimisation level, ahead of a 0 >> 31 that
  * it would have folded. */
+#ifdef TARGET_PC
+s32 fn_803DE578(void) {
+    return 0;
+}
+#else
 asm s32 fn_803DE578(void) {
     nofralloc
     b skip
@@ -263,3 +268,4 @@ skip:
     srwi r3, r0, 31
     blr
 }
+#endif

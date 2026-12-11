@@ -115,8 +115,8 @@ void fn_80497FB4(RwDlRect *rect) {
 
 /* GXPosition2s16, the SDK's vertex writer for 16-bit positions. */
 static inline void GXPosition2s16(const s16 x, const s16 y) {
-    GXWGFifo.s16 = x;
-    GXWGFifo.s16 = y;
+    GX_WRITE_S16(x);
+    GX_WRITE_S16(y);
 }
 
 /* The raster blit: draws a raster (its parent's texture, at the raster's offset in it) as a quad

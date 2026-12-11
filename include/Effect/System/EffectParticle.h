@@ -33,7 +33,7 @@ class EffectParticleExecUnit {
 
 #ifdef EFFECT_SYSTEM_FULL
     /* Particles live in the effect system's current pool. */
-    static void *operator new(new_size_t size) {
+    static void *operator new(mw_size_t size) {
         return fn_8042A5D0()->fn_8042A50C();
     }
     static void operator delete(void *p) {

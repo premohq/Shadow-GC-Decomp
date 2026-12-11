@@ -365,7 +365,7 @@ void UserInput::vf_0x14(float dt) {
         m_player->vf_0x10(new EndActionCommand(2));
     }
     Vec3f move;
-    fn_800091EC(&move, &(const Vec3f &)fn_800A13C4(pad));
+    fn_800091EC(&move, &PC_REF_CAST(const Vec3f &, fn_800A13C4(pad)));
     if (!fn_8006CD78(m_player->m_stateBits, 0x2E) &&
         !(move.x * move.x + move.y * move.y + move.z * move.z < 0.0001f)) {
         m_player->vf_0x10(new AccelerateInputCommand(move, 1));

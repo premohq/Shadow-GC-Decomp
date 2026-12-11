@@ -3,7 +3,7 @@
 // The game calls these by the names the decomp gives them (mostly still addresses), so each
 // function is defined under its SDK name and, where the game uses it, its fn_ name. Struct
 // layouts come from the decomp's include/dolphin/dvd.h; this file is compiled like a decomp unit
-// (32-bit, compat.h) so they match.
+// (32-bit, prelude.h) so they match.
 //
 // Reads complete before the call returns: the command block is already DVD_STATE_END and the
 // callback has run. The game polls DVDGetCommandBlockStatus or waits for the callback, and both
@@ -14,8 +14,8 @@
 
 #include <cstring>
 
-#include "platform/disc.h"
-#include "platform/platform.h"
+#include "disc/disc_image.h"
+#include "disc/dvd.h"
 
 namespace pc {
 namespace {

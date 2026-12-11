@@ -445,5 +445,5 @@ extern "C" BulletPosition fn_8005A228(const UnkShotInfo_80051D10 &info, float sp
     }
     return BulletPosition((const Vec3f &)info.m_position,
                           fn_8040CDA8(fn_8040CEE8((const Vec3f &)info.m_direction), speed + along),
-                          (const Vec3f &)UnkRotation_801910D4(fn_8040F760(fn_80016284((const Vec3f &)info.m_direction))));
+                          PC_REF_CAST(const Vec3f &, UnkRotation_801910D4(fn_8040F760(fn_80016284((const Vec3f &)info.m_direction)))));
 }

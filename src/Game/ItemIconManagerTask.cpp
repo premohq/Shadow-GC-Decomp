@@ -28,7 +28,7 @@
 #include <dolphin/types.h>
 #include "size_assert.h"
 
-extern "C" void *memset(void *dst, int value, unsigned long n);
+extern "C" void *memset(void *dst, int value, mw_size_t n);
 
 /* RenderWare (rw/rwcore.h): a raster, a texture and a texture dictionary (opaque here). */
 struct RwRaster;

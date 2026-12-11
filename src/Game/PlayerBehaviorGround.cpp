@@ -521,7 +521,7 @@ void Ground::fn_80082FF4(float dt) {
     m_turnRate = 15.0f;
     AddVector(m_player->field_0x24, fn_800091A4(&input, m_speed));
     fn_80079720(m_player.get());
-    fn_80093BA0(&m_player, &(Vec3f &)fn_80093FC0(&m_player), m_turnRate * dt);
+    fn_80093BA0(&m_player, &PC_REF_CAST(Vec3f &, fn_80093FC0(&m_player)), m_turnRate * dt);
     fn_8009728C(&m_player, 0);
     float speed = fn_8040CF50(&m_player.get()->field_0x18);
     if (speed >= lbl_805EE418) {

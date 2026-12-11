@@ -892,6 +892,9 @@ void TVehicleCarMove::fn_801BEE58(int mode, int arg) {
         m_camera.reset();
         break;
     case 2:
+#ifdef TARGET_PC
+    { /* (PC: a scope for pads, which case 3 may not jump past in standard C++.) */
+#endif
         UnkCarPads_80051734 *pads = fn_80051734();
         m_pad = pads->m_ports[arg];
         m_camera = boost::shared_ptr<TVehicleCamera>(new TVehicleCamera(
@@ -904,6 +907,9 @@ void TVehicleCarMove::fn_801BEE58(int mode, int arg) {
                     AttackCallback(boost::bind(&TVehicleCarMove::fn_801BB4B8, this, _1)));
         m_target.m_noBrake = 1;
         break;
+#ifdef TARGET_PC
+    }
+#endif
     case 3:
         m_camera.reset();
         break;
@@ -1505,7 +1511,7 @@ void TVehicleCarMove::fn_801BC90C(float dt) {
         UnkCarVector_801BBFB0 &rear = *(rearAddress = &rearForce) = fn_801BD2F4(state.m_wheels[1], &M(matrix));
         float speed = std::fabs(state.m_speed);
         CarMatrix turn = ((MultiplyFn)fn_8001E044)(
-            &M(matrix), &(const Mtx34f &)((RotationFn)fn_8040B138)(m_drive.m_steer = fn_801BCE58()));
+            &M(matrix), &PC_REF_CAST(const Mtx34f &, ((RotationFn)fn_8040B138)(m_drive.m_steer = fn_801BCE58())));
         frontForce = fn_801BD2F4(state.m_wheels[0], &M(turn));
         if (!fn_801B9B18(state, state.m_wheels[1]) && fn_801B9B18(state, state.m_wheels[0])) {
             fn_8040CFF8(&V(rear), &V(frontForce));

@@ -156,7 +156,7 @@ struct UnkColliContact_8001FF00 {
  * Game/UnkCollisionQuery_80020D40.cpp) and called so by most units; Game/CharaColliManager.cpp
  * writes the new expression. */
 struct UnkColliHit_8002686C {
-    static void *operator new(new_size_t size);
+    static void *operator new(mw_size_t size);
     UnkColliHit_8002686C(SonicteamUSA::System::Range::RangeBase *shape, const UnkColliContact_8001FF00 *contact);
 
     /* 0x00 */ u8 field_0x0[0x48];

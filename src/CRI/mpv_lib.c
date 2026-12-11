@@ -146,9 +146,11 @@ s32 fn_803D9FD8(MpvHn hn) {
     fn_803E0CF4(h);
     if (lbl_805C9264.hid2 & 0x10000000) {
         for (i = 0; i < sizeof(MpvHandle); i += 32) {
+#ifndef TARGET_PC
             asm {
                 dcbi h, i
             }
+#endif
         }
     }
     h->state = 1;
@@ -264,10 +266,12 @@ MpvHn fn_803DA2D8(void) {
         register s32 i;
 
         for (i = 0; i < sizeof(MpvHandle); i += 32) {
+#ifndef TARGET_PC
             asm {
                 dcbi p, i
                 dcbz_l p, i
             }
+#endif
         }
     }
     h = fn_803DA0A4(h);
@@ -288,9 +292,11 @@ void fn_803DA39C(void) {
     p = lbl_805C9264.workBody;
     if (lbl_805C9264.hid2 & 0x10000000) {
         for (i = 0; i < 0x1C60; i += 32) {
+#ifndef TARGET_PC
             asm {
                 dcbi p, i
             }
+#endif
         }
     }
 }
@@ -407,10 +413,14 @@ s32 fn_803DA4D8(u32 n, u8 *buf) {
         for (;;) {
         }
     }
+#ifdef TARGET_PC
+    hid2 = 0; /* (PC: no locked cache.) */
+#else
     asm { /* HID2 (SPR 920; the assembler's own HID2 name is another register) */
         mfspr r0, 920
         stw r0, hid2
     }
+#endif
     if (lbl_805C8E50 == 0) {
         hid2 &= ~0x10000000;
     }
@@ -421,10 +431,12 @@ s32 fn_803DA4D8(u32 n, u8 *buf) {
     wb = work + 0x3A0;
     if (lbl_805C9264.hid2 & 0x10000000) {
         for (i = 0; i < 0x1C60; i += 32) {
+#ifndef TARGET_PC
             asm {
                 dcbi wb, i
                 dcbz_l wb, i
             }
+#endif
         }
     }
     fn_80402208(lbl_805C9264.params, lbl_80518414, 16);

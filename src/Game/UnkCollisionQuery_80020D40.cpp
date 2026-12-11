@@ -307,13 +307,13 @@ float fn_8000FEE4(float x);
 }
 
 namespace ret {
-extern "C" Vec3f fn_8040CDA8(const Vec3f *v, float scale);
-extern "C" Vec3f fn_8040CD74(const Vec3f *a, const Vec3f *b);
-extern "C" Vec3f fn_8040CDD0(const Vec3f *a, const Vec3f *b);
-extern "C" Vec3f fn_8040CEE8(const Vec3f *v);
-extern "C" Vec3f fn_80016284(const Vec3f *v);
-extern "C" Vec3f fn_800169F8(const Vec3f *v);
-extern "C" RwV3d fn_8001DFE8(const Vec3f *v);
+ALIAS_EXTERN_C Vec3f fn_8040CDA8(const Vec3f *v, float scale) ALIAS_OF(fn_8040CDA8);
+ALIAS_EXTERN_C Vec3f fn_8040CD74(const Vec3f *a, const Vec3f *b) ALIAS_OF(fn_8040CD74);
+ALIAS_EXTERN_C Vec3f fn_8040CDD0(const Vec3f *a, const Vec3f *b) ALIAS_OF(fn_8040CDD0);
+ALIAS_EXTERN_C Vec3f fn_8040CEE8(const Vec3f *v) ALIAS_OF(fn_8040CEE8);
+ALIAS_EXTERN_C Vec3f fn_80016284(const Vec3f *v) ALIAS_OF(fn_80016284);
+ALIAS_EXTERN_C Vec3f fn_800169F8(const Vec3f *v) ALIAS_OF(fn_800169F8);
+ALIAS_EXTERN_C RwV3d fn_8001DFE8(const Vec3f *v) ALIAS_OF(fn_8001DFE8);
 } // namespace ret
 
 /* A vector copied and assigned through the out-of-line copy constructor and assignment. */
@@ -875,7 +875,7 @@ extern "C" CollisionResultList *fn_80021480(CollisionQuery *query, RpWorld *worl
     RwSphere s;
     s.center = ret::fn_8001DFE8(reinterpret_cast<const Vec3f *>(&sphere->m_center));
     s.radius = sphere->m_radius;
-    Vec3f m = (const Vec3f &)ret::fn_8001DFE8(move);
+    Vec3f m = PC_REF_CAST(const Vec3f &, ret::fn_8001DFE8(move));
     list = fn_8001EE0C(query, world, reinterpret_cast<Vec3f *>(&s.center),
                                               &m, 0, arg4, filter, arg, list, arg8,
                                               s.radius);

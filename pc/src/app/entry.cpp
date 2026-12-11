@@ -15,9 +15,10 @@
 #include <memory>
 #include <string>
 
-#include "config.h"
-#include "platform/disc.h"
-#include "platform/platform.h"
+#include "app/settings.h"
+#include "disc/disc_image.h"
+#include "disc/dvd.h"
+#include "platform/crash.h"
 
 #ifndef PC_UNITS_TOTAL
 #define PC_UNITS_TOTAL 0
@@ -162,6 +163,7 @@ bool SaveScreenshot(App &app, const std::string &path) {
 } // namespace
 
 int main(int argc, char **argv) {
+    pc::InstallCrashHandler();
     App app;
     app.config.Load();
 

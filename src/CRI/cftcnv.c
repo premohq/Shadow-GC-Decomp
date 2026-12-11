@@ -413,6 +413,12 @@ void fn_80408F2C(Sint32 mode, Sint32 lo, Sint32 hi, void *p) {
  * Each contrived form is commented where it stands and each is needed (taken out: r_kl1 1,
  * r_kl2 2, r_kl3 2, r_pv 2 rows; simulated colours wrong: r_const 5, r_kk 36, r_s15 32, r_tw 21,
  * r_cpw 3, r_skip 1, r_w 3). */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_804091B4(const CftDst *dst, const CftArg *arg, register CftEnt *tbl) {
+    PC_NOT_PORTED();
+}
+#else
 void fn_804091B4(const CftDst *dst, const CftArg *arg, register CftEnt *tbl) {
     register Uint32 *out0;
     register Uint32 *out1;
@@ -781,6 +787,7 @@ void fn_804091B4(const CftDst *dst, const CftArg *arg, register CftEnt *tbl) {
         mtspr GQR4, g2
     }
 }
+#endif
 
 /* Never called, so the linker drops it (as CRI/adxt's adxt_order): not the original's code.
  * GC/2.7 lays out this file's .bss pool in the order the code first uses each static, and
@@ -819,6 +826,12 @@ static void cftcnv_order(Float32 **t) {
  * every other contrived form still is (r_u 9, r_twin 188, r_chain 12, r_loop2 2, r_pv 2 rows
  * when removed). */
 #pragma optimizewithasm off
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_8040977C(const CftDst *dst, const CftArg *arg) {
+    PC_NOT_PORTED();
+}
+#else
 void fn_8040977C(const CftDst *dst, const CftArg *arg) {
     register Sint32 ystr2;
     register Sint32 ystr;
@@ -1130,6 +1143,7 @@ void fn_8040977C(const CftDst *dst, const CftArg *arg) {
         mtspr GQR4, g2
     }
 }
+#endif
 
 #pragma optimizewithasm reset
 /* SFX's conversion callback: picks the converter for the frame's mode. */

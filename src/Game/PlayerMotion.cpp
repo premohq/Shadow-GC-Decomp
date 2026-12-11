@@ -78,7 +78,7 @@ void fn_80014E10(u32 *flags);
 bool fn_8006CD78(u32 *bits, int bit);
 bool fn_8000A950(float value);
 const float &fn_80070460(const float &value, const float &low, const float &high);
-void *memset(void *dst, int value, u32 size);
+void *memset(void *dst, int value, mw_size_t size);
 
 /* Vectors and matrices. */
 Vec3f fn_8040FB08(const Mtx34f *matrix);

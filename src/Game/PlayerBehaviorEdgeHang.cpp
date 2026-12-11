@@ -400,7 +400,7 @@ void EdgeHang::fn_8007F11C(float dt) {
         rate = step;
     }
     AddVector(m_player->m_position, fn_800091A4(&(const Vec3f &)(target - m_player->m_position), rate));
-    fn_80093BA0(&m_player, &(Vec3f &)fn_80016284(&m_normal), 6.5f * dt);
+    fn_80093BA0(&m_player, &PC_REF_CAST(Vec3f &, fn_80016284(&m_normal)), 6.5f * dt);
 }
 
 /* Whether the wall is still in front of the player. */

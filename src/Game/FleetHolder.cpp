@@ -847,7 +847,7 @@ void EggCannon::fn_800CECCC(float dt) {
         fn_800091D0(AsVec3f(direction),
                     &(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(AsVec3f(direction), &m_barrelChara->m_position));
         fn_8040CE74(AsVec3f(direction));
-        Vector3 start = AsVector3(fn_8040CDD0(&m_barrelChara->m_position, &(const Vec3f &)(direction * lbl_805EE71C)));
+        Vector3 start = AsVector3(fn_8040CDD0(&m_barrelChara->m_position, &PC_REF_CAST(const Vec3f &, (direction * lbl_805EE71C))));
         new EggCannonBullet(fn_801EB304(fn_8001C4F8(), 11), *AsVec3f(start), *AsVec3f(direction), enemy->m_position);
         fn_801D54F4(fn_80053164(), m_fleet->m_type->m_sounds[1], m_barrelChara.get(), 0, 1);
         m_flags.Reset(0);

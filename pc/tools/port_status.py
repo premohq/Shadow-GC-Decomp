@@ -131,6 +131,23 @@ def write_report(lists: dict[str, list[str]], results: dict[str, dict]) -> None:
         for r in sorted(failing, key=lambda r: r["unit"]):
             lines.append(f"- `{r['unit']}`: {r['first_error']}")
         lines.append("")
+    # Routines that compile only as placeholders (PC_NOT_PORTED, pc/include/port/prelude.h).
+    placeholders = []
+    for unit in sorted(results):
+        text = (ROOT / unit).read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(r"\(PC: not ported yet[^\n]*\n[^\n(]*?\b(\w+)\s*\(", text):
+            placeholders.append((unit, m.group(1)))
+    if placeholders:
+        lines += ["", f"## Placeholders ({len(placeholders)})", "",
+                  "Routines whose PowerPC assembly has no C version yet. They log their first call",
+                  "and return; the PC RenderWare driver and movie decoder replace them (pc/ROADMAP.md).",
+                  "", "| Unit | Routines |", "| ---- | -------- |"]
+        by_unit: dict[str, list[str]] = {}
+        for unit, name in placeholders:
+            by_unit.setdefault(unit, []).append(name)
+        for unit, names in by_unit.items():
+            lines.append(f"| `{unit}` | {', '.join(names)} |")
+        lines.append("")
     STATUS_MD.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 

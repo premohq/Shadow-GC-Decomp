@@ -5,6 +5,9 @@
 #include "boost/weak_ptr.hpp"
 #include <dolphin/types.h>
 #include "size_assert.h"
+#ifdef TARGET_PC
+#include <string>
+#endif
 
 #if defined(CHARCOMMAND_SET_LOOP_PATH) || defined(CHARCOMMAND_PLAYER_COMMANDS) || defined(CHARCOMMAND_PLAYER_CONTROLLER) || \
     defined(CHARCOMMAND_PLAYER_USER_INPUT)
@@ -63,7 +66,9 @@ class CharCommand {
     /* The default handling of a command its receiver does not take (slot 0x0C; empty in CharCommand,
      * 0x801D9CFC; name inferred from EggLastMech, which passes itself as receiver). */
     virtual void vf_0x0C(const boost::weak_ptr<CharInfo> &receiver);
-#ifdef CHARCOMMAND_IMPLEMENTATION
+#if defined(CHARCOMMAND_IMPLEMENTATION) || defined(TARGET_PC)
+    /* (PC: everywhere, as the overriders return std::string and a host compiler wants the same
+     * return type; MWCC lets the units that never call it see a void slot.) */
     /* The command described for debug output: its name, then the values of the commands that
      * override it (slot 0x10; name unknown). */
     virtual std::string vf_0x10() const;

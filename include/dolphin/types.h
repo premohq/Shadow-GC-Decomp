@@ -28,12 +28,42 @@ typedef volatile s32 vs32;
 typedef volatile f32 vf32;
 typedef volatile f64 vf64;
 
-/* The size parameter of the game's operator new overloads. MWCC's size_t is unsigned long, so
- * the game declares them with u32; a host compiler insists on its own size_t there. */
+/* MWCC's size_t is unsigned long, so the game declares operator new and C library functions
+ * with u32/unsigned long sizes. Those declarations use mw_size_t, which a host compiler needs to
+ * be its own size_t. */
 #ifdef TARGET_PC
-typedef __SIZE_TYPE__ new_size_t;
+typedef __SIZE_TYPE__ mw_size_t;
 #else
-typedef u32 new_size_t;
+typedef u32 mw_size_t;
+#endif
+
+/* A cast of a temporary to a reference, as in `&(const Vec3f &)fn()`. MWCC accepts the plain
+ * cast; standard C++ does not bind a temporary that way, so on PC it goes through a function
+ * whose parameter holds the temporary until the end of the full expression. */
+#ifdef __cplusplus
+#ifdef TARGET_PC
+template <class R, class U> inline R pc_ref_cast(const U &u) {
+    return (R)u;
+}
+#define PC_REF_CAST(R, x) pc_ref_cast<R>(x)
+#define PC_REINTERPRET_REF(R, x) pc_ref_cast<R>(x)
+#else
+#define PC_REF_CAST(R, x) ((R)(x))
+#define PC_REINTERPRET_REF(R, x) reinterpret_cast<R>(x)
+#endif
+#endif
+
+/* A second declaration of a function under another signature, in a namespace of its own (`ret::`
+ * and the like): `ALIAS_EXTERN_C Vec3f fn_X(const Vec3f *v) ALIAS_OF(fn_X);`. MWCC links it to the
+ * same C symbol. A host compiler rejects two C declarations that differ, so on PC it gets C++
+ * linkage and the symbol's name. Both forms pass aggregates back through a hidden first argument,
+ * as on PowerPC, because the PC build returns every struct that way (-fpcc-struct-return). */
+#ifdef TARGET_PC
+#define ALIAS_EXTERN_C
+#define ALIAS_OF(name) __asm__("_" #name)
+#else
+#define ALIAS_EXTERN_C extern "C"
+#define ALIAS_OF(name)
 #endif
 
 /* SDK-style truth values. */

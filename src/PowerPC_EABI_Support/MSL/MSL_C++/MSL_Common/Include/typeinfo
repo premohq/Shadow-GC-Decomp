@@ -8,6 +8,30 @@ namespace std {
 /* The run-time type record MWCC emits for typeid: two words, the type's name and its base list
  * (the __RTTI__ objects in .sdata/.data), with no vtable. Equality compares the names, which is
  * the strcmp call boost::function's functor manager makes when it checks a target's type. */
+#ifdef TARGET_PC
+/* (PC: the Itanium C++ ABI's record, which the PC build's RTTI uses: a vtable, then the name;
+ * pc/src/platform/runtime.cpp has the classes behind it. A leading '*' marks a name that is not
+ * unique across objects.) */
+class type_info {
+  public:
+    virtual ~type_info();
+    const char *name() const {
+        return *__type_name == '*' ? __type_name + 1 : __type_name;
+    }
+    bool operator==(const type_info &rhs) const {
+        return this == &rhs || strcmp(name(), rhs.name()) == 0;
+    }
+    bool operator!=(const type_info &rhs) const {
+        return !(*this == rhs);
+    }
+    bool before(const type_info &rhs) const {
+        return strcmp(name(), rhs.name()) < 0;
+    }
+
+  private:
+    const char *__type_name;
+};
+#else
 class type_info {
   public:
     const char *name() const {
@@ -27,6 +51,7 @@ class type_info {
     const char *__type_name;
     const void *__type_info_bases;
 };
+#endif
 
 } // namespace std
 

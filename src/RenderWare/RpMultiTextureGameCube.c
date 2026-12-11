@@ -387,15 +387,21 @@ static inline void GcnSetQuantisation(GcnStripTriangle *tri, RwGameCubeVertexFor
         gqrUv = 0;
     }
     /* The GQRs are special registers C cannot reach. */
+#ifdef TARGET_PC
+    gqr = 0;
+#else
     asm {
         mfspr gqr, GQR5
     }
+#endif
     *saved = gqr;
+#ifndef TARGET_PC
     asm {
         mtspr GQR5, gqrPos
         mtspr GQR6, gqrNbt
         mtspr GQR7, gqrUv
     }
+#endif
 }
 
 /* Fills in the extra vertex stream (normal, binormal and tangent) of the vertices of a mesh whose
@@ -694,9 +700,11 @@ void fn_804A6F8C(RwGameCubeInstance *instance, RwGameCubeDisplayList *list,
         }
     }
     gqr = restoreGqr5 = savedGqr5;
+#ifndef TARGET_PC
     asm {
         mtspr GQR5, gqr
     }
+#endif
 }
 
 /* Prepares the extra vertex stream of an instance (stream 1: normal, binormal and tangent per
@@ -798,6 +806,12 @@ s32 fn_804A8478(RwGameCubeRenderNode *node) {
  * coordinates through GQR7 and the basis stream through GQR6 (psq_l/psq_st with those quantisers),
  * compares in cr1 and cr2 (ps_cmpu0), and uses ps_sum0/ps_sum1/ps_rsqrte, none of which GC/2.7
  * generates from C. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_804A8558(GcnStripTriangle *tri) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_804A8558(GcnStripTriangle *tri) {
     nofralloc
     lbz r4, 28(r3)
@@ -884,3 +898,4 @@ L_804A867C:
     psq_st f3, 0(r6), 1, 6
     blr
 }
+#endif

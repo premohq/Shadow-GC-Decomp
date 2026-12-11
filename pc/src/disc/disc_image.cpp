@@ -1,4 +1,4 @@
-#include "disc.h"
+#include "disc/disc_image.h"
 
 #include <algorithm>
 #include <cctype>

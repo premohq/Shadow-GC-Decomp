@@ -7,8 +7,8 @@
  * pointers (SIZE_ASSERT checks them) and several file formats (CSD projects, set data, motion
  * banks) are relocated in place, writing pointers into 32-bit slots. A 64-bit build would first
  * need those loaders rewritten. */
-#ifndef PC_COMPAT_H
-#define PC_COMPAT_H
+#ifndef PORT_PRELUDE_H
+#define PORT_PRELUDE_H
 
 #ifndef TARGET_PC
 #define TARGET_PC 1
@@ -18,8 +18,8 @@
 #error "The PC port is 32-bit for now: configure with the x86 toolchain (pc/build.ps1)."
 #endif
 
-/* The vendored Boost 1.32 only has a Metrowerks configuration (see pc/include/pc/boost_compiler.hpp). */
-#define BOOST_COMPILER_CONFIG "pc/boost_compiler.hpp"
+/* The vendored Boost 1.32 only has a Metrowerks configuration (see pc/include/port/boost_compiler.hpp). */
+#define BOOST_COMPILER_CONFIG "port/boost_compiler.hpp"
 #define BOOST_NO_PLATFORM_CONFIG
 
 /* The game data on disc is big-endian; the host is little-endian. */
@@ -28,6 +28,28 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* ---- GameCube clocks ---------------------------------------------------------------------- */
+
+/* The values the OS keeps in low memory (0x800000F8 bus, 0x800000FC core); the PC OS layer
+ * runs the time base at the GameCube rate (bus clock / 4). */
+#define PC_GC_BUS_CLOCK 162000000u
+#define PC_GC_CORE_CLOCK 486000000u
+
+/* ---- Code not ported yet ----------------------------------------------------------------- */
+
+/* Stands in for a routine whose PowerPC assembly has not been rewritten in C yet: logs the first
+ * call (pc/src/platform/log.cpp) and returns. pc/STATUS.md lists them. */
+#ifdef __cplusplus
+extern "C" void pc_not_ported(const char *function, const char *file);
+#else
+void pc_not_ported(const char *function, const char *file);
+#endif
+#define PC_NOT_PORTED() pc_not_ported(__FUNCTION__, __FILE__)
+
+/* ---- MWCC built-in functions ------------------------------------------------------------- */
+
+#define __memcpy __builtin_memcpy
 
 /* ---- PowerPC intrinsics (Metrowerks __ppc builtins) -------------------------------------- */
 
@@ -121,4 +143,4 @@ static __inline void __isync(void) {}
 #define PC_BSWAP16(x) ((unsigned short)__builtin_bswap16((unsigned short)(x)))
 #define PC_BSWAP32(x) ((unsigned int)__builtin_bswap32((unsigned int)(x)))
 
-#endif /* PC_COMPAT_H */
+#endif /* PORT_PRELUDE_H */

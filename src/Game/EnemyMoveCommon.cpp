@@ -140,7 +140,7 @@ void UnkEnemyGround_801A5EA8::fn_801A5EA8(const Vec3f *position) {
     bool touching = false;
     Vec3f offset;
     ConstructVector(&offset, ((VectorSubtractFn)fn_8040CD74)(
-                                 position, &(const Vec3f &)m_enemy->m_disp->vfDisp_0x2C()));
+                                 position, &PC_REF_CAST(const Vec3f &, m_enemy->m_disp->vfDisp_0x2C())));
     Mtx34f *matrix = m_enemy->m_disp->GetPartMatrix(m_enemy->m_para->vfPara_0x3C());
     if (matrix != 0) {
         AssignVector(m_sphere.m_center, fn_8040CDD0(&(const Vec3f &)fn_8040FB08(matrix), &offset));
@@ -220,10 +220,10 @@ void EnemyMoveCommon::vfMove_0x0C(float dt) {
         fn_801A687C(&m_enemy->field_0xA8, position);
     }
     if (m_jumping) {
-        fn_8040CFF8(fn_80181F0C(m_enemy), &(const Vec3f &)fn_801A54E8(this, dt));
+        fn_8040CFF8(fn_80181F0C(m_enemy), &PC_REF_CAST(const Vec3f &, fn_801A54E8(this, dt)));
     }
     Vec3f move;
-    ConstructVector(&move, fn_8040CDD0(fn_80181F0C(m_enemy), &(const Vec3f &)m_enemy->m_disp->vfDisp_0x28()));
+    ConstructVector(&move, fn_8040CDD0(fn_80181F0C(m_enemy), &PC_REF_CAST(const Vec3f &, m_enemy->m_disp->vfDisp_0x28())));
     AssignVector(m_position, fn_8040CDD0(m_enemy->fn_8017C690(), &move));
     if (!fn_801A6944(&m_enemy->field_0xA8, &m_position)) {
         Vec3f out;

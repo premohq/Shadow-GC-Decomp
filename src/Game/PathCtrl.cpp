@@ -81,7 +81,7 @@ extern "C" void fn_800169F8(Fn8040CopyVector3 *out, const Vec3f *v);
 
 namespace ret {
 /* fn_800169F8 as a function returning the vector. */
-extern "C" Fn8040CopyVector3 fn_800169F8(const Vec3f *v);
+ALIAS_EXTERN_C Fn8040CopyVector3 fn_800169F8(const Vec3f *v) ALIAS_OF(fn_800169F8);
 } // namespace ret
 
 /* The index of the path's last point. */

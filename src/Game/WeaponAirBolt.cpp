@@ -86,7 +86,7 @@ void AirBolt::vf_0x10(float dt) {
 
 float AirBolt::vf_0x34(const boost::shared_ptr<LockonTarget> &target, int index) {
     const UnkMatrix_800B1304 *muzzle = &m_muzzles[index];
-    lbl_8051DD8C.fire(&(UnkShotInfo_80051D10 &)fn_800690E4(this, muzzle, target));
+    lbl_8051DD8C.fire(&PC_REF_CAST(UnkShotInfo_80051D10 &, fn_800690E4(this, muzzle, target)));
     fn_802CCDDC(muzzle);
     fn_8005F878(1);
     return 0.25f;

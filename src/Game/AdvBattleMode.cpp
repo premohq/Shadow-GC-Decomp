@@ -143,7 +143,7 @@ void fn_801E5858(void *manager, int system);
 void fn_802062FC(void *record);
 void fn_800CBBFC(void *dest, int value, int count);
 
-void *memset(void *dst, int value, unsigned long count);
+void *memset(void *dst, int value, mw_size_t count);
 }
 
 /* Not original: an unused table that pools the unit's .rodata strings in retail's order (see

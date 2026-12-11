@@ -272,14 +272,14 @@ void LamborghiniImpl::fn_8031A410(float dt) {
         return;
     }
     Vec3f player;
-    fn_800091EC(&player, &(const Vec3f &)fn_8031A89C(m_playerPoint, m_player, m_playerOffset,
-                                                        m_playerRange));
+    fn_800091EC(&player, &PC_REF_CAST(const Vec3f &, fn_8031A89C(m_playerPoint, m_player, m_playerOffset,
+                                                        m_playerRange)));
     Vec3f move;
     fn_800091EC(&move,
                 &(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(&player, &m_playerPoint));
     Vec3f boss;
     fn_800091EC(&boss, &(const Vec3f &)fn_8040CDD0(&m_bossPoint, &move));
-    fn_800091D0(&boss, &(const Vec3f &)fn_8031A89C(boss, m_boss, m_bossOffset, m_bossRange));
+    fn_800091D0(&boss, &PC_REF_CAST(const Vec3f &, fn_8031A89C(boss, m_boss, m_bossOffset, m_bossRange)));
     Vec3f oldOffset;
     fn_800091EC(&oldOffset,
                 &(const Vec3f &)((VectorSubtractFn)fn_8040CD74)(&m_bossPoint, &m_playerPoint));

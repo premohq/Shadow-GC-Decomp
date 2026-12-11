@@ -139,7 +139,7 @@ bool fn_801EB660(UnkUVAnimManager_801EB994 *manager, const std::string &name, Rp
         UnkUVAnimManager_801EB994::ClumpMap::value_type value(name, entry);
     }
     manager->m_clumps.insert(
-        reinterpret_cast<const UnkUVAnimManager_801EB994::ClumpMap::value_type &>(
+        PC_REINTERPRET_REF(const UnkUVAnimManager_801EB994::ClumpMap::value_type &, 
             UnkUVAnimClumpValue(name, entry)));
     return true;
 }

@@ -202,7 +202,7 @@ bool fn_801DE0EC(UnkDeltaMorphAnimManager_801DE414 *manager, const std::string &
         UnkDeltaMorphAnimManager_801DE414::ClumpMap::value_type value(name, entry);
     }
     manager->m_clumps.insert(
-        reinterpret_cast<const UnkDeltaMorphAnimManager_801DE414::ClumpMap::value_type &>(
+        PC_REINTERPRET_REF(const UnkDeltaMorphAnimManager_801DE414::ClumpMap::value_type &, 
             UnkDeltaMorphClumpValue(name, entry)));
     return true;
 }

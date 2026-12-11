@@ -17,7 +17,7 @@
 using SonicteamUSA::System::CharaColli::CharaColliBase;
 
 extern "C" {
-void *memset(void *dest, int c, unsigned long count);
+void *memset(void *dest, int c, mw_size_t count);
 int sprintf(char *buffer, const char *format, ...);
 }
 

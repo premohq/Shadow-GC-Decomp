@@ -1,8 +1,9 @@
 # Shadow the Hedgehog: PC port (work in progress)
 
-A native Windows build of the decompiled GameCube game. It is at stage 1 of
-[the roadmap](ROADMAP.md): the toolchain, the host program and the compile tracker are in place;
-the game itself does not run yet. Progress: [STATUS.md](STATUS.md).
+A native Windows build of the decompiled GameCube game. It is at stage 3 of
+[the roadmap](ROADMAP.md): every unit of game code compiles for PC, and the link report lists
+what the port still has to provide; the game itself does not run yet. Progress:
+[STATUS.md](STATUS.md) (compiling) and [LINK.md](LINK.md) (linking).
 
 ## Requirements
 
@@ -38,17 +39,27 @@ To refresh the compile tracker after changing code:
 pc\build.ps1 -Status
 ```
 
+To build and refresh the link report:
+
+```powershell
+pc\build.ps1 -Link
+```
+
 ## Layout
+
+The modules follow Black Arms Decompiled's layout ([ROADMAP.md](ROADMAP.md#framework)).
 
 | Path | What |
 | ---- | ---- |
 | `build.ps1` | toolchain setup and build |
-| `CMakeLists.txt` | the PC build |
+| `CMakeLists.txt` | the PC build; `src/*/CMakeLists.txt`, one library per module |
 | `cmake/units.cmake` | units the port keeps and the ones it replaces (generated) |
 | `cmake/flags.txt` | clang-cl flags for the decomp's units |
-| `include/pc/compat.h` | Metrowerks compatibility, force-included in every unit |
-| `platform/` | host replacements for the Dolphin SDK |
-| `host/` | the program: window, settings, main loop |
-| `tools/` | unit list and compile tracker |
+| `include/port/prelude.h` | Metrowerks compatibility, force-included in every unit |
+| `src/app/` | the program: entry point, settings, startup |
+| `src/platform/` | OS, VI, MTX, the MSL and C++ runtimes, logging, crash reports |
+| `src/disc/` | the disc image and the SDK's DVD functions |
+| `src/input/`, `audio/`, `gfx/`, `rw/`, `save/`, `skeleton/` | to come (roadmap) |
+| `tools/` | unit list, compile tracker, link report |
 
 PC-only changes in `src/` go under `#ifdef TARGET_PC`, so the GameCube build still matches.

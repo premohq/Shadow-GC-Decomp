@@ -50,6 +50,13 @@ template<class T> class weak_ptr;
 namespace detail
 {
 
+#ifdef TARGET_PC
+// (PC: shared_ptr<void>'s reference type, as later boost has it; MWCC accepts T & with T void.)
+template<class T> struct pc_sp_reference { typedef T & type; };
+template<> struct pc_sp_reference<void> { typedef void type; };
+template<> struct pc_sp_reference<void const> { typedef void type; };
+#endif
+
 struct static_cast_tag {};
 struct dynamic_cast_tag {};
 
@@ -273,7 +280,11 @@ public:
     typedef T element_type;
     typedef T value_type;
     typedef T * pointer;
+#ifdef TARGET_PC
+    typedef typename detail::pc_sp_reference<T>::type reference;
+#else
     typedef T & reference;
+#endif
 
     shared_ptr(): px(0), pn() // never throws in 1.30+
     {

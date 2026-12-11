@@ -9,15 +9,21 @@
 .PARAMETER Status
     Instead of building, compile every ported decomp unit on its own and write pc/STATUS.md.
 
+.PARAMETER Link
+    After building, link every game unit whole and write pc/LINK.md: the symbols the port still
+    has to provide (pc/tools/link_report.py).
+
 .PARAMETER Config
     CMake build type: RelWithDebInfo (default), Debug or Release.
 
 .EXAMPLE
     pc\build.ps1            # configure and build build\pc\ShadowPC.exe
     pc\build.ps1 -Status    # refresh pc\STATUS.md
+    pc\build.ps1 -Link      # build, then refresh pc\LINK.md
 #>
 param(
     [switch]$Status,
+    [switch]$Link,
     [string]$Config = "RelWithDebInfo",
     [string]$Filter = ""
 )
@@ -56,6 +62,10 @@ try {
     cmake -S pc -B build/pc -G Ninja "-DCMAKE_BUILD_TYPE=$Config" -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     cmake --build build/pc
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    if ($Link) {
+        python pc/tools/link_report.py
+    }
     exit $LASTEXITCODE
 }
 finally {

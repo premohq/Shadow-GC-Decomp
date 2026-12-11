@@ -114,7 +114,7 @@ void Container::vf_0x10() {
 
 void Container::vf_0x14() {
     Vec3f position;
-    fn_800091EC(&position, &(const Vec3f &)fn_8027CE48());
+    fn_800091EC(&position, &PC_REF_CAST(const Vec3f &, fn_8027CE48()));
     Vec3f rotation(0.0f, 0.0f, 0.0f);
     fn_800494F8(&rotation, &m_matrix);
     fn_8033E644(m_model, m_kind, &position, &rotation);
@@ -127,7 +127,7 @@ void Container::vf_0x14() {
 void Container::fn_8027B4B8() {
     if (m_model.get() != 0) {
         Vec3f position;
-        fn_800091EC(&position, &(const Vec3f &)fn_8027CE48());
+        fn_800091EC(&position, &PC_REF_CAST(const Vec3f &, fn_8027CE48()));
         Mtx34f matrix;
         Mtx34f translation;
         fn_8040B034(&translation, &position);

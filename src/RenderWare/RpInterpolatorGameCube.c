@@ -110,7 +110,9 @@ void fn_804649C0(void *out, const void *start, const void *end, const f32 *scale
 
 /* GQR6 is a special register C cannot reach: set it as the SDK's headers set the GQRs. */
 static inline void SetGQR6(register u32 value) {
+#ifndef TARGET_PC
     asm { mtspr 918, value }
+#endif
 }
 
 /* The normals' format: the GQR value and the component size of a normal type. Its three tables
@@ -182,6 +184,14 @@ void fn_80464814(RpGeometry *geometry, RxGCInstanceHeader *header, RpInterpolato
  * read and written through GQR6. Hand-written assembly in the original: no compiler prologue or
  * frame, psq_lux/psq_stux through GQR6 with indexed updates, a software-pipelined ps_madd loop and
  * a blelr exit, none of which GC/2.7 generates from C. */
+#ifdef TARGET_PC
+/* (PC: not ported yet; the asm below has to be rewritten in C.) */
+void fn_804649C0(register void *out, register const void *start, register const void *end,
+                     register const f32 *scale, register s32 count, register s32 inStride,
+                     register s32 outSize, register s32 outExtra) {
+    PC_NOT_PORTED();
+}
+#else
 asm void fn_804649C0(register void *out, register const void *start, register const void *end,
                      register const f32 *scale, register s32 count, register s32 inStride,
                      register s32 outSize, register s32 outExtra) {
@@ -242,3 +252,4 @@ loop:
     bdnz loop
     blr
 }
+#endif
