@@ -24,7 +24,7 @@ class UnkEffectPool_8042A344 {
     UnkEffectPool_8042A344(u32 size, s32 count);
     ~UnkEffectPool_8042A344();
     /* Pools live in the effect system's memory. */
-    static void *operator new(unsigned long size) {
+    static void *operator new(new_size_t size) {
         return fn_8042A5D0()->vf_0x10(size);
     }
     /* Calls the inline FreeMemory, so it is never inlined: its one copy (0x80421F1C) is emitted

@@ -28,6 +28,14 @@ typedef volatile s32 vs32;
 typedef volatile f32 vf32;
 typedef volatile f64 vf64;
 
+/* The size parameter of the game's operator new overloads. MWCC's size_t is unsigned long, so
+ * the game declares them with u32; a host compiler insists on its own size_t there. */
+#ifdef TARGET_PC
+typedef __SIZE_TYPE__ new_size_t;
+#else
+typedef u32 new_size_t;
+#endif
+
 /* SDK-style truth values. */
 typedef int BOOL;
 #ifndef FALSE

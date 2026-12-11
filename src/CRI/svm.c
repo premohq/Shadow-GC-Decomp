@@ -13,6 +13,9 @@
  * C, built with cflags_cri_adx. */
 #include "CRI/c2.h"
 
+#ifdef TARGET_PC
+#include <stdarg.h>
+#else
 typedef struct __va_list_struct {
     char gpr;
     char fpr;
@@ -22,6 +25,7 @@ typedef struct __va_list_struct {
 } va_list[1];
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 #define va_end(ap) ((void)0)
+#endif
 int vsprintf(char *dst, const char *fmt, va_list args);
 char *fn_803ACABC(char *dst, const char *src, u32 n); /* copies at most n characters */
 

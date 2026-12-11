@@ -4,7 +4,11 @@
 /* The few <cstddef> names this project needs, sized for the 32-bit PowerPC EABI. This is not the
  * Metrowerks library header. */
 typedef long ptrdiff_t;
+#ifdef TARGET_PC
+typedef __SIZE_TYPE__ size_t; /* the host compiler's own (unsigned int on 32-bit Windows) */
+#else
 typedef unsigned long size_t;
+#endif
 
 #ifndef NULL
 #define NULL 0

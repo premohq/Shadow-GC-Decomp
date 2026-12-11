@@ -117,7 +117,7 @@ class EffectCommandExec {
 
 #ifdef EFFECT_SYSTEM_FULL
     /* The executors live in the current pool (EffectSystem::SetPool). */
-    static void *operator new(unsigned long size) {
+    static void *operator new(new_size_t size) {
         return fn_8042A5D0()->fn_8042A50C();
     }
     static void operator delete(void *p) {

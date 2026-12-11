@@ -1023,7 +1023,10 @@ void fn_800CBA58(UnkDefaults_800CBA58 *defaults) {
 
 /* Never used: retail's .bss has these four bytes between the two destructor records. */
 #pragma force_active on
-__declspec(section ".data") static u8 s_unused5[4];
+#ifndef TARGET_PC
+__declspec(section ".data")
+#endif
+static u8 s_unused5[4];
 #pragma force_active reset
 
 TGameDefaultParam *fn_800CBAA4(void) {

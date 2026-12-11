@@ -189,6 +189,35 @@ f32 fn_804823F0(const RwV2d *in) {
  * psq_l (half the rows through the single-element form), multiply with ps_muls0/ps_madds0/
  * ps_madds1, walk the arrays with psq_lu/psq_stu and keep twelve FPRs live, which GC/2.7 does not
  * generate from C. */
+#ifdef TARGET_PC
+/* PC: the same transforms in C. The matrix is read as floats (r6.h leaves RwMatrix opaque): rows
+ * right, up, at and pos start at 0, 4, 8 and 12. */
+RwV3d *fn_80482458(RwV3d *pointOut, const RwV3d *pointIn, const RwMatrix *matrix) {
+    const f32 *m = (const f32 *)matrix;
+    const f32 x = pointIn->x, y = pointIn->y, z = pointIn->z;
+    pointOut->x = x * m[0] + y * m[4] + z * m[8] + m[12];
+    pointOut->y = x * m[1] + y * m[5] + z * m[9] + m[13];
+    pointOut->z = x * m[2] + y * m[6] + z * m[10] + m[14];
+    return pointOut;
+}
+
+RwV3d *fn_804824A4(RwV3d *pointsOut, const RwV3d *pointsIn, s32 numPoints, const RwMatrix *matrix) {
+    s32 i;
+    for (i = 0; i < numPoints; i++) {
+        fn_80482458(&pointsOut[i], &pointsIn[i], matrix);
+    }
+    return pointsOut;
+}
+
+RwV3d *fn_80482504(RwV3d *vectorOut, const RwV3d *vectorIn, const RwMatrix *matrix) {
+    const f32 *m = (const f32 *)matrix;
+    const f32 x = vectorIn->x, y = vectorIn->y, z = vectorIn->z;
+    vectorOut->x = x * m[0] + y * m[4] + z * m[8];
+    vectorOut->y = x * m[1] + y * m[5] + z * m[9];
+    vectorOut->z = x * m[2] + y * m[6] + z * m[10];
+    return vectorOut;
+}
+#else
 asm RwV3d *fn_80482458(register RwV3d *pointOut, register const RwV3d *pointIn,
                        register const RwMatrix *matrix) {
     nofralloc
@@ -264,6 +293,7 @@ asm RwV3d *fn_80482504(register RwV3d *vectorOut, register const RwV3d *vectorIn
     psq_st f11, 8(vectorOut), 1, 0
     blr
 }
+#endif
 
 /* _rwVectorClose. */
 void *fn_80482548(void *instance) {

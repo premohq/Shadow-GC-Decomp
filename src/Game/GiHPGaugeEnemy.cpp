@@ -132,7 +132,7 @@ class UnkCProject_8003E808 : public CResourceBase<Project> {
     virtual ~UnkCProject_8003E808();
     virtual void CopyFrom(const CResourceBase<Project> &other);
 
-    static void *operator new(u32 size) {
+    static void *operator new(new_size_t size) {
         return fn_803605AC()->Alloc(size, "csdBase.h", 40);
     }
 

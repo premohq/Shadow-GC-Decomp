@@ -38,7 +38,7 @@ class UnkCProject_8003E808 {
 
     /* 0x04 */ u8 field_0x4[0x4C - 0x4];
 
-    static void *operator new(u32 size) {
+    static void *operator new(new_size_t size) {
         return fn_803605AC()->Alloc(size, "csdBase.h", 40);
     }
 };

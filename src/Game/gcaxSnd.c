@@ -28,6 +28,9 @@ u32 lbl_805F1400; /* the library's memory */
 
 extern u32 __OSCurrHeap;
 
+#ifdef TARGET_PC
+#include <stdarg.h>
+#else
 void *__va_arg(void *, int);
 typedef struct __va_list_struct {
     char gpr;
@@ -39,6 +42,7 @@ typedef struct __va_list_struct {
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 #define va_arg(ap, t) (*((t *)__va_arg(ap, 1)))
 #define va_end(ap) ((void)0)
+#endif
 
 void fn_80384978(int);
 void OSEnableInterrupts(void);

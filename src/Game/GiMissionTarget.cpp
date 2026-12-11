@@ -137,7 +137,10 @@ struct GiMissionTargetFloat3 {
  * and Game/DebugDisp.cpp, where none of them is read). Draw reads the first row through the
  * unit's .rodata base, once per word, so it is a plain object placed in .rodata by hand: a const
  * one would be folded into the code. */
-__declspec(section ".rodata") static float lbl_804FDD78[4][4] = {
+#ifndef TARGET_PC
+__declspec(section ".rodata")
+#endif
+static float lbl_804FDD78[4][4] = {
     {0.0f, 0.0f, 0.0f, 0.0f},
     {0.0f, 0.0f, 0.0f, 1.0f},
     {0.0f, 0.0f, 0.0f, 1.0f},

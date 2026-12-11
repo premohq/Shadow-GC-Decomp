@@ -12,8 +12,17 @@
 #define SIZE_ASSERT_PASTE_(a, b) a##b
 #define SIZE_ASSERT_PASTE(a, b) SIZE_ASSERT_PASTE_(a, b)
 
+#if defined(TARGET_PC) && defined(__cplusplus)
+/* PC build: MWCC puts a class's vtable pointer after the data members declared before its first
+ * virtual function and lays out virtual bases its own way; the host compiler (Microsoft ABI) does
+ * neither, so polymorphic classes differ in size there and only plain data is checked. */
+#define SIZE_ASSERT(T, n)                                                                          \
+    typedef int SIZE_ASSERT_PASTE(size_assert_at_line_, __LINE__)                                  \
+        [(__is_polymorphic(T) || sizeof(T) == (n)) * 2 - 1]
+#else
 #define SIZE_ASSERT(T, n)                                                                          \
     typedef int SIZE_ASSERT_PASTE(size_assert_at_line_, __LINE__)[(sizeof(T) == (n)) * 2 - 1]
+#endif
 
 #define OFFSET_ASSERT(T, field, n)                                                                 \
     typedef int SIZE_ASSERT_PASTE(offset_assert_at_line_, __LINE__)                                \

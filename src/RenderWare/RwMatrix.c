@@ -416,6 +416,33 @@ void fn_8047EBA0(u32 *object) {
  * frame (stwu, then f30/f31 saved as both doubles and paired singles, stfd plus psq_st), which no
  * compiler prologue does, and multiplies with interleaved psq_l/ps_muls0/ps_madds0/ps_madds1
  * blocks; the flags word is the AND of the two inputs'. */
+#ifdef TARGET_PC
+/* PC: the same product in C, dst = a * b with row vectors (rows right, up, at, pos at floats 0, 4,
+ * 8, 12); the flags word is the AND of the inputs'. */
+RwMatrix *fn_8047EBB8(RwMatrix *dst, const RwMatrix *a, const RwMatrix *b) {
+    const f32 *ma = (const f32 *)a;
+    const f32 *mb = (const f32 *)b;
+    f32 r[16];
+    s32 row, col;
+    for (row = 0; row < 4; row++) {
+        const f32 x = ma[row * 4 + 0], y = ma[row * 4 + 1], z = ma[row * 4 + 2];
+        for (col = 0; col < 3; col++) {
+            r[row * 4 + col] = x * mb[col] + y * mb[4 + col] + z * mb[8 + col] + (row == 3 ? mb[12 + col] : 0.0f);
+        }
+    }
+    {
+        f32 *md = (f32 *)dst;
+        const u32 flags = ((const u32 *)a)[3] & ((const u32 *)b)[3];
+        for (row = 0; row < 4; row++) {
+            for (col = 0; col < 3; col++) {
+                md[row * 4 + col] = r[row * 4 + col];
+            }
+        }
+        ((u32 *)dst)[3] = flags;
+    }
+    return dst;
+}
+#else
 asm RwMatrix *fn_8047EBB8(RwMatrix *dst, const RwMatrix *a, const RwMatrix *b) {
     nofralloc
     stwu r1, -48(r1)
@@ -482,6 +509,7 @@ asm RwMatrix *fn_8047EBB8(RwMatrix *dst, const RwMatrix *a, const RwMatrix *b) {
     addi r1, r1, 48
     blr
 }
+#endif
 
 /* RwMatrixOrthoNormalize. */
 RwMatrix *fn_8047ECB4(RwMatrix *dst, const RwMatrix *src) {

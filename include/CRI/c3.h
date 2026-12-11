@@ -4,7 +4,11 @@
 #ifndef CRI_C3_H
 #define CRI_C3_H
 
+#ifdef TARGET_PC
+typedef __SIZE_TYPE__ size_t; /* the host compiler's own (unsigned int on 32-bit Windows) */
+#else
 typedef unsigned long size_t;
+#endif
 
 /* MSL's string and memory functions that the project still knows by their addresses
  * (see PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/string.c and mem.c). */

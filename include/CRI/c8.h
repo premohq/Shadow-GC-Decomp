@@ -19,7 +19,11 @@ typedef double Float64;
 #endif
 
 /* The C library functions the files call (MSL). */
+#ifdef TARGET_PC
+typedef __SIZE_TYPE__ size_t; /* the host compiler's own (unsigned int on 32-bit Windows) */
+#else
 typedef unsigned long size_t;
+#endif
 void *memset(void *dst, int c, size_t n);
 void *memcpy(void *dst, const void *src, size_t n);
 size_t strlen(const char *s);
@@ -29,6 +33,9 @@ int sprintf(char *s, const char *format, ...);
 /* The compiler's variable-argument list (as MSL's stdarg.h has it). */
 #ifndef CRI_C8_VA_LIST
 #define CRI_C8_VA_LIST
+#ifdef TARGET_PC
+#include <stdarg.h>
+#else
 void *__va_arg(void *ap, int type);
 typedef struct __va_list_struct {
     char gpr;
@@ -40,6 +47,7 @@ typedef struct __va_list_struct {
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 #define va_arg(ap, t) (*((t *)__va_arg(ap, 1)))
 #define va_end(ap) ((void)0)
+#endif
 #endif
 int vsprintf(char *s, const char *format, va_list arg);
 

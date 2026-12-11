@@ -278,7 +278,7 @@ class CTexList {
     virtual void SetFilter(s32 index, s32 filter, const void *state, s32 count) = 0;
     virtual void SetWrap(s32 s, s32 t, const void *state, s32 count) = 0;
 
-    static void *operator new(u32 size) {
+    static void *operator new(new_size_t size) {
         return fn_803605AC()->Alloc(size, "csdBase.h", 40);
     }
     static void operator delete(void *p) {

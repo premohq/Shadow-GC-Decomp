@@ -1,0 +1,34 @@
+# clang-cl flags for the decomp's own units in the PC build. Read by pc/CMakeLists.txt and by
+# pc/tools/port_status.py, so both compile the same way. ${ROOT} is the repository root.
+
+[common]
+--target=i686-pc-windows-msvc
+/FI${ROOT}/pc/include/pc/compat.h
+/I${ROOT}/pc/include
+/I${ROOT}/include
+/I${ROOT}/src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include
+/I${ROOT}/src/PowerPC_EABI_Support/MSL/MSL_C++/MSL_Common/Include
+/DVERSION_GUPE8P
+/DBUILD_VERSION=0
+/DNDEBUG=1
+/O2
+/Z7
+/GR
+/EHsc
+-fno-strict-aliasing
+-fms-extensions
+-Wno-everything
+-ferror-limit=50
+
+[c]
+/TC
+/clang:-std=gnu89
+-Wno-error=implicit-function-declaration
+-Wno-error=implicit-int
+-Wno-error=int-conversion
+-Wno-error=incompatible-pointer-types
+-Wno-error=incompatible-function-pointer-types
+
+[cxx]
+/TP
+/std:c++14

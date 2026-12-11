@@ -145,7 +145,10 @@ static HitFn lbl_805E36A0[] = {fn_8002A67C, fn_80029ED0};
  * once per copy, and keeps it in .rodata: a const object would have its loads shared between the
  * two copies, and two aggregate initializers would be two objects, so it is a plain object placed
  * in .rodata by hand (the compiler warns that the object is writable; the section stays read-only). */
-__declspec(section ".rodata") static RangeFloat3 lbl_804AAEA8 = {0.0f, 0.0f, 0.0f};
+#ifndef TARGET_PC
+__declspec(section ".rodata")
+#endif
+static RangeFloat3 lbl_804AAEA8 = {0.0f, 0.0f, 0.0f};
 
 UnkBox_8002DBC8::UnkBox_8002DBC8(const Vec3f &center, const Vec3f &size, const Vec3f &rotation, int arg3) {
     {

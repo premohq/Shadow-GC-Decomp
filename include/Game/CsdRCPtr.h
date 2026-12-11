@@ -80,13 +80,13 @@ namespace CSD {
 class CBase {
 #ifdef CSD_OBJECT_LAYER
   public:
-    static void *operator new(u32 size) {
+    static void *operator new(new_size_t size) {
         return fn_803605AC()->Alloc(size, "csdBase.h", 40);
     }
-    static void *operator new(u32 size, const char *file, int line) {
+    static void *operator new(new_size_t size, const char *file, int line) {
         return fn_803605AC()->Alloc(size, file, line);
     }
-    static void *operator new(u32 size, void *p) {
+    static void *operator new(new_size_t size, void *p) {
         return p;
     }
     static void operator delete(void *p) {
@@ -316,7 +316,7 @@ class RCPtr
 #endif
 
 #ifndef CSD_OBJECT_LAYER
-        static void *operator new(u32 size) {
+        static void *operator new(new_size_t size) {
             return fn_803605AC()->Alloc(size, "csdRCObject.h", 410);
         }
 #endif

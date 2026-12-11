@@ -30,11 +30,26 @@ extern double cos(double x);
  * behind the code that first uses them: C(0) and pi / 8 behind fn_803D2AF8's own constants (0.5
  * and the int-to-double constant), and the constants of fn_803D2C0C's DC path (shared by
  * fn_803D30DC) at the end.  Declared ahead of their users, so placed in .rodata explicitly. */
-__declspec(section ".rodata") extern const double lbl_805181B0;
-__declspec(section ".rodata") extern const double lbl_805181B8;
-__declspec(section ".rodata") extern const float lbl_80518258;
-__declspec(section ".rodata") extern const double lbl_80518260;
-__declspec(section ".rodata") extern const double lbl_80518268;
+#ifndef TARGET_PC
+__declspec(section ".rodata")
+#endif
+extern const double lbl_805181B0;
+#ifndef TARGET_PC
+__declspec(section ".rodata")
+#endif
+extern const double lbl_805181B8;
+#ifndef TARGET_PC
+__declspec(section ".rodata")
+#endif
+extern const float lbl_80518258;
+#ifndef TARGET_PC
+__declspec(section ".rodata")
+#endif
+extern const double lbl_80518260;
+#ifndef TARGET_PC
+__declspec(section ".rodata")
+#endif
+extern const double lbl_80518268;
 
 #pragma pool_data off
 
